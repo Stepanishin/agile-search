@@ -228,7 +228,7 @@ export const loadAllSPAPagesStatically = async (onProgress = null) => {
   }
   
   console.log(`🏁 Finished static extraction. Success: ${results.length}, Errors: ${errors.length}`);
-  
+  console.log('results', results);
   return { results, errors };
 };
 

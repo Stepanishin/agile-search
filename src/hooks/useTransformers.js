@@ -31,7 +31,7 @@ export const useTransformers = () => {
         console.log('Using existing transformers instance');
         embedderRef.current = await window.transformers.pipeline(
           'feature-extraction',
-          'Xenova/all-MiniLM-L6-v2'
+          'Xenova/all-distilroberta-v1'  // Better quality, larger size
         );
         setIsInitialized(true);
         setLoading(false);
@@ -71,7 +71,7 @@ export const useTransformers = () => {
       console.log('Creating pipeline...');
       embedderRef.current = await transformers.pipeline(
         'feature-extraction',
-        'Xenova/all-MiniLM-L6-v2'
+        'Xenova/all-distilroberta-v1'  // Better quality, larger size
       );
       
       // Сохраняем для повторного использования

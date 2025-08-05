@@ -413,6 +413,8 @@ export const loadAllSPAPages = async (onProgress = null) => {
         console.log(`⏳ Waiting 800ms before next page...`);
         await new Promise(resolve => setTimeout(resolve, 800));
       }
+
+      console.log('page', page);
       
     } catch (error) {
       console.error(`❌ Failed to process ${page.name}:`, error);
@@ -437,6 +439,8 @@ export const loadAllSPAPages = async (onProgress = null) => {
   }
   
   console.log(`🏁 Finished loading SPA pages. Success: ${results.length}, Errors: ${errors.length}`);
+
+  console.log('results', results);
   
   return { results, errors };
 };
