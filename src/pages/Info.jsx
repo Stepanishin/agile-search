@@ -15,7 +15,7 @@ const Info = () => {
         marginBottom: '30px',
         fontSize: '2.5rem'
       }}>
-        📖 Информация и FAQ
+        📖 Information and FAQ
       </h1>
       
       <div style={{
@@ -25,7 +25,7 @@ const Info = () => {
         marginBottom: '30px'
       }}>
         <h2 style={{ color: '#0066cc', marginTop: 0 }}>
-          Часто задаваемые вопросы
+          Frequently Asked Questions
         </h2>
       </div>
 
@@ -39,12 +39,12 @@ const Info = () => {
           marginBottom: '20px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#333' }}>
-            ❓ Как работает семантический поиск?
+            ❓ How does semantic search work?
           </h3>
           <p style={{ margin: '0', color: '#666' }}>
-            Семантический поиск использует AI модели для понимания смысла текста, 
-            а не просто сопоставления ключевых слов. Это позволяет находить релевантную 
-            информацию даже если точные слова из запроса отсутствуют в тексте.
+            Semantic search uses AI models to understand the meaning of text, 
+            not just keyword matching. This allows finding relevant 
+            information even when exact query words are not present in the text.
           </p>
         </div>
 
@@ -57,12 +57,12 @@ const Info = () => {
           marginBottom: '20px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#333' }}>
-            🚀 Почему поиск работает в браузере?
+            🚀 Why does search work in the browser?
           </h3>
           <p style={{ margin: '0', color: '#666' }}>
-            Благодаря технологии WebAssembly и Transformers.js мы можем запускать 
-            AI модели прямо в браузере. Это обеспечивает приватность данных и 
-            независимость от внешних серверов.
+            Thanks to WebAssembly and Transformers.js technology, we can run 
+            AI models directly in the browser. This ensures data privacy and 
+            independence from external servers.
           </p>
         </div>
 
@@ -75,10 +75,10 @@ const Info = () => {
           marginBottom: '20px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#333' }}>
-            📱 Какие браузеры поддерживаются?
+            📱 Which browsers are supported?
           </h3>
           <p style={{ margin: '0', color: '#666' }}>
-            Приложение работает в современных браузерах с поддержкой WebAssembly:
+            The application works in modern browsers with WebAssembly support:
           </p>
           <ul style={{ marginTop: '10px', paddingLeft: '20px', color: '#666' }}>
             <li>Chrome 57+ ✅</li>
@@ -97,12 +97,12 @@ const Info = () => {
           marginBottom: '20px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#333' }}>
-            ⚡ Почему первая загрузка медленная?
+            ⚡ Why is the first load slow?
           </h3>
           <p style={{ margin: '0', color: '#666' }}>
-            При первом запуске браузер загружает AI модель (~25MB). Это происходит 
-            только один раз, после чего модель кешируется. Последующие запуски 
-            будут значительно быстрее.
+            On first launch, the browser downloads the AI model (~25MB). This happens 
+            only once, after which the model is cached. Subsequent launches 
+            will be significantly faster.
           </p>
         </div>
 
@@ -115,12 +115,12 @@ const Info = () => {
           marginBottom: '20px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#333' }}>
-            🔒 Безопасны ли мои данные?
+            🔒 Are my data secure?
           </h3>
           <p style={{ margin: '0', color: '#666' }}>
-            Абсолютно! Все данные обрабатываются локально в вашем браузере. 
-            Никакая информация не отправляется на внешние серверы. Ваша приватность 
-            полностью защищена.
+            Absolutely! All data is processed locally in your browser. 
+            No information is sent to external servers. Your privacy 
+            is fully protected.
           </p>
         </div>
       </div>
@@ -134,22 +134,22 @@ const Info = () => {
         marginBottom: '30px'
       }}>
         <h3 style={{ margin: '0 0 20px 0', color: '#856404' }}>
-          💻 Системные требования
+          💻 System Requirements
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
           <div>
-            <strong style={{ color: '#856404' }}>Минимальные:</strong>
+            <strong style={{ color: '#856404' }}>Minimum:</strong>
             <ul style={{ margin: '10px 0', paddingLeft: '20px', color: '#666' }}>
               <li>4GB RAM</li>
-              <li>Современный браузер</li>
-              <li>Интернет для загрузки модели</li>
+              <li>Modern browser</li>
+              <li>Internet for model download</li>
             </ul>
           </div>
           <div>
-            <strong style={{ color: '#856404' }}>Рекомендуемые:</strong>
+            <strong style={{ color: '#856404' }}>Recommended:</strong>
             <ul style={{ margin: '10px 0', paddingLeft: '20px', color: '#666' }}>
               <li>8GB+ RAM</li>
-              <li>Быстрый интернет</li>
+              <li>Fast internet</li>
               <li>Desktop/Laptop</li>
             </ul>
           </div>
@@ -164,13 +164,13 @@ const Info = () => {
         padding: '25px'
       }}>
         <h3 style={{ margin: '0 0 20px 0', color: '#155724' }}>
-          🎯 Советы по производительности
+          🎯 Performance Tips
         </h3>
         <ul style={{ margin: 0, paddingLeft: '20px', color: '#155724' }}>
-          <li>Закройте ненужные вкладки браузера для освобождения памяти</li>
-          <li>Используйте настольный компьютер для лучшей производительности</li>
-          <li>Дождитесь полной загрузки модели перед началом работы</li>
-          <li>Индексируйте разумное количество страниц (не более 50 одновременно)</li>
+          <li>Close unnecessary browser tabs to free up memory</li>
+          <li>Use a desktop computer for better performance</li>
+          <li>Wait for full model loading before starting work</li>
+          <li>Index a reasonable number of pages (no more than 50 at once)</li>
         </ul>
       </div>
     </div>

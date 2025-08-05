@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { fetchMultiplePages, DEMO_URLS, extractCurrentPageContent, loadAllSPAPages } from '../utils/pageFetcher';
+import { fetchMultiplePages, DEMO_URLS, extractCurrentPageContent } from '../utils/pageFetcher';
+import { loadAllSPAPagesStatically, addCurrentPageIfHome } from '../utils/staticContentExtractor';
 
 /**
  * Компонент для ввода URL и получения реальных страниц
@@ -41,10 +42,10 @@ const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
 
   const handleLoadAllSPAPages = async () => {
     setIsLoading(true);
-    setProgress({ current: 0, total: 4, status: 'starting' });
+    setProgress({ current: 0, total: 3, status: 'starting' });
 
     try {
-      const { results, errors } = await loadAllSPAPages((progressInfo) => {
+      const { results, errors } = await loadAllSPAPagesStatically((progressInfo) => {
         setProgress({
           ...progressInfo,
           status: progressInfo.status,
@@ -52,11 +53,14 @@ const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
         });
       });
 
-      setLastResults({ results, errors });
+      // Добавляем текущую страницу, если мы на главной
+      const finalResults = addCurrentPageIfHome(results);
+
+      setLastResults({ results: finalResults, errors });
       
-      if (results.length > 0) {
-        onPagesLoaded(results);
-        setProgress({ current: results.length, total: 4, status: 'completed' });
+      if (finalResults.length > 0) {
+        onPagesLoaded(finalResults);
+        setProgress({ current: finalResults.length, total: 3, status: 'completed' });
       } else {
         setProgress({ status: 'error', message: 'No SPA pages could be loaded' });
       }
@@ -121,11 +125,11 @@ const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
           ⚠️ Важно о React страницах (SPA)
         </div>
         <div style={{ color: '#856404' }}>
-          React страницы этого приложения (About, Info, Description) рендерятся динамически в браузере. 
-          Используйте <strong>"🔄 Load All SPA Pages"</strong> для загрузки всех страниц приложения 
+          React страницы этого приложения (About, Info, Description) теперь загружаются статически без навигации. 
+          Используйте <strong>"🔄 Load All SPA Pages"</strong> для быстрой загрузки всех страниц приложения 
           или <strong>"📄 Load Current Page"</strong> для текущей страницы.
           <br />
-          <strong>💡 Совет:</strong> Откройте консоль браузера (F12) для детального логирования процесса загрузки.
+          <strong>💡 Совет:</strong> Новый подход работает мгновенно и не вызывает видимых переходов между страницами!
         </div>
       </div>
       

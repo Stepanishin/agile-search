@@ -8,14 +8,14 @@ import SearchResults from './SearchResults';
 import ProjectInfo from './ProjectInfo';
 
 /**
- * Главный компонент browser-based поиска
+ * Main browser-based search component
  */
 const BrowserSearch = () => {
   const [query, setQuery] = useState('');
   const [realPages, setRealPages] = useState([]);
   const [isLoadingPages, setIsLoadingPages] = useState(false);
   
-  // Хук для работы с Transformers.js
+  // Hook for working with Transformers.js
   const {
     isInitialized,
     loading: modelLoading,
@@ -25,7 +25,7 @@ const BrowserSearch = () => {
     createEmbedding
   } = useTransformers();
   
-  // Хук для поиска с автоматической индексацией
+  // Hook for search with automatic indexing
   const {
     isIndexing,
     indexStats,
@@ -37,7 +37,7 @@ const BrowserSearch = () => {
     hasIndex
   } = useSearch(createEmbedding, realPages, isInitialized);
 
-  // Обработчики событий
+  // Event handlers
   const handlePagesLoaded = (pages) => {
     setRealPages(pages);
     console.log(`Loaded ${pages.length} real pages for indexing`);
@@ -76,7 +76,7 @@ const BrowserSearch = () => {
         🔍 Browser-Based Multi-Page Search
       </h1>
       
-      {/* Статус загрузки модели */}
+      {/* Model loading status */}
       <ModelStatus
         isInitialized={isInitialized}
         loading={modelLoading}
@@ -85,7 +85,7 @@ const BrowserSearch = () => {
         onRetry={initializeEmbedder}
       />
 
-      {/* Загрузка реальных страниц */}
+      {/* Load real web pages */}
       {isInitialized && (
         <URLInput
           onPagesLoaded={handlePagesLoaded}
@@ -94,7 +94,7 @@ const BrowserSearch = () => {
         />
       )}
 
-      {/* Управление индексацией */}
+      {/* Indexing controls */}
       {realPages.length > 0 && (
         <IndexingControls
           isIndexing={isIndexing}
@@ -106,7 +106,7 @@ const BrowserSearch = () => {
         />
       )}
       
-      {/* Поле поиска */}
+      {/* Search input */}
       {indexStats.chunks > 0 && (
         <SearchInput
           query={query}
@@ -118,7 +118,7 @@ const BrowserSearch = () => {
         />
       )}
 
-      {/* Результаты поиска */}
+      {/* Search results */}
       <SearchResults
         results={results}
         query={query}
@@ -126,7 +126,7 @@ const BrowserSearch = () => {
         hasIndex={hasIndex}
       />
 
-      {/* Информация о проекте */}
+      {/* Project information */}
       <ProjectInfo pagesCount={realPages.length} />
     </div>
   );

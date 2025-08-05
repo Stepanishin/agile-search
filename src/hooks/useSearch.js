@@ -24,16 +24,19 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
   const indexPages = useCallback(async (pages) => {
     if (!createEmbedding) {
       console.error('createEmbedding function is not available');
-      return;
+      return Promise.reject(new Error('createEmbedding function is not available'));
     }
     
     setIsIndexing(true);
     indexRef.current = [];
     
     try {
+      console.log(`Starting to index ${pages.length} pages...`);
+      
       for (const page of pages) {
         // Разбиваем контент на чанки
         const chunks = splitIntoChunks(page.content);
+        console.log(`Processing page "${page.title}" with ${chunks.length} chunks`);
         
         for (const chunk of chunks) {
           // Создаем embedding для каждого чанка
@@ -53,10 +56,12 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
         chunks: indexRef.current.length
       });
       
-      setIsIndexing(false);
-      console.log(`Indexed ${pages.length} pages with ${indexRef.current.length} chunks`);
+      console.log(`✅ Successfully indexed ${pages.length} pages with ${indexRef.current.length} chunks`);
+      return Promise.resolve();
     } catch (error) {
-      console.error('Indexing failed:', error);
+      console.error('❌ Indexing failed:', error);
+      return Promise.reject(error);
+    } finally {
       setIsIndexing(false);
     }
   }, [createEmbedding]);
@@ -64,9 +69,13 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
   // Автоматическая индексация после загрузки модели
   useEffect(() => {
     if (createEmbedding && isModelInitialized && autoIndexPages.length > 0 && !isAutoIndexed && !isIndexing) {
-      console.log('Starting automatic indexing...');
-      indexPages(autoIndexPages);
-      setIsAutoIndexed(true);
+      console.log('Starting automatic indexing...', { pagesCount: autoIndexPages.length });
+      indexPages(autoIndexPages).then(() => {
+        setIsAutoIndexed(true);
+        console.log('Automatic indexing completed successfully');
+      }).catch((error) => {
+        console.error('Automatic indexing failed:', error);
+      });
     }
   }, [createEmbedding, isModelInitialized, autoIndexPages, isAutoIndexed, isIndexing, indexPages]);
 

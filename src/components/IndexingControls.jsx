@@ -9,7 +9,7 @@ const IndexingControls = ({
   isAutoIndexed,
   onReindex,
   isInitialized,
-  pagesCount = 0
+  pagesCount
 }) => {
   if (!isInitialized) return null;
 
@@ -39,6 +39,11 @@ const IndexingControls = ({
         fontWeight: '500'
       }}>
         {getStatusMessage()}
+        {pagesCount > 0 && (
+          <div style={{ fontSize: '12px', marginTop: '5px', color: '#666' }}>
+            Source pages loaded: {pagesCount}
+          </div>
+        )}
       </div>
       
       {/* Кнопка переиндексации (показываем только если есть индекс) */}

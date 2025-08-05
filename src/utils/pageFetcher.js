@@ -214,8 +214,7 @@ export const fetchMultiplePages = async (urls, onProgress = null) => {
  */
 export const extractCurrentPageContent = () => {
   try {
-    // Убираем навигацию и служебные элементы
-    const elementsToRemove = document.querySelectorAll('nav, .navigation, header, footer');
+    // Создаем временный контейнер с копией body
     const tempContainer = document.createElement('div');
     tempContainer.innerHTML = document.body.innerHTML;
     
@@ -254,14 +253,14 @@ export const extractCurrentPageContent = () => {
 };
 
 /**
- * Программно переходит на страницу, извлекает контент и возвращается
+ * Временно переходит на страницу для извлечения контента
  * @param {string} path - Путь к странице (например, '/about')
  * @returns {Promise<Object>} - Данные страницы
  */
 const extractPageContentWithNavigation = async (path) => {
   return new Promise((resolve, reject) => {
     const originalPath = window.location.pathname;
-    console.log(`🔄 Navigating from ${originalPath} to ${path}`);
+    console.log(`🔄 Temporarily navigating to ${path} to extract content`);
     
     let navigationCompleted = false;
     let timeoutId;
@@ -272,9 +271,11 @@ const extractPageContentWithNavigation = async (path) => {
     };
     
     const returnToOriginal = () => {
-      console.log(`🔙 Returning to original path: ${originalPath}`);
-      window.history.pushState({}, '', originalPath);
-      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (window.location.pathname !== originalPath) {
+        console.log(`🔙 Returning to original path: ${originalPath}`);
+        window.history.replaceState({}, '', originalPath);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      }
     };
     
     // Функция для извлечения контента с retry логикой
@@ -287,7 +288,7 @@ const extractPageContentWithNavigation = async (path) => {
           throw new Error(`Still not on target path. Current: ${window.location.pathname}, Target: ${path}`);
         }
         
-        // Ждем немного дольше для надежности
+        // Ждем рендеринга React компонентов
         await new Promise(resolve => setTimeout(resolve, 300));
         
         // Проверяем наличие контента в main или body
@@ -322,15 +323,15 @@ const extractPageContentWithNavigation = async (path) => {
     };
     
     // Программно переходим на целевую страницу
-    window.history.pushState({}, '', path);
+    window.history.replaceState({}, '', path);
     window.dispatchEvent(new PopStateEvent('popstate'));
     
-    // Ждем немного для навигации, затем пытаемся извлечь контент
+    // Ждем навигации, затем пытаемся извлечь контент
     setTimeout(() => {
       if (!navigationCompleted) {
         tryExtractContent();
       }
-    }, 500); // Увеличенное время ожидания
+    }, 200);
     
     // Общий таймаут
     timeoutId = setTimeout(() => {
@@ -340,7 +341,7 @@ const extractPageContentWithNavigation = async (path) => {
         cleanup();
         reject(new Error(`Navigation timeout for ${path}`));
       }
-    }, 5000); // Увеличен до 5 секунд
+    }, 3000);
   });
 };
 

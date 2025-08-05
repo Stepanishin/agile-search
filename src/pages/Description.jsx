@@ -15,7 +15,7 @@ const Description = () => {
         marginBottom: '30px',
         fontSize: '2.5rem'
       }}>
-        📋 Подробное описание
+        📋 Detailed Description
       </h1>
       
       <div style={{
@@ -25,18 +25,18 @@ const Description = () => {
         marginBottom: '30px'
       }}>
         <h2 style={{ color: '#1565c0', marginTop: 0 }}>
-          Техническая архитектура проекта
+          Technical Project Architecture
         </h2>
         <p style={{ fontSize: '18px', marginBottom: '20px' }}>
-          Детальное описание компонентов, алгоритмов и принципов работы 
-          системы семантического поиска.
+          Detailed description of components, algorithms and working principles 
+          of the semantic search system.
         </p>
       </div>
 
       {/* Architecture Overview */}
       <div style={{ marginBottom: '40px' }}>
         <h3 style={{ color: '#1976d2', borderBottom: '2px solid #1976d2', paddingBottom: '10px' }}>
-          🏗️ Архитектура системы
+          🏗️ System Architecture
         </h3>
         
         <div style={{
@@ -47,11 +47,11 @@ const Description = () => {
         }}>
           <h4 style={{ margin: '0 0 15px 0', color: '#333' }}>Frontend (React)</h4>
           <ul style={{ margin: 0, paddingLeft: '20px', color: '#666' }}>
-            <li><strong>BrowserSearch:</strong> Главный компонент поиска</li>
-            <li><strong>URLInput:</strong> Интерфейс загрузки веб-страниц</li>
-            <li><strong>ModelStatus:</strong> Статус загрузки AI модели</li>
-            <li><strong>SearchInput:</strong> Поле ввода поискового запроса</li>
-            <li><strong>SearchResults:</strong> Отображение результатов</li>
+            <li><strong>BrowserSearch:</strong> Main search component</li>
+            <li><strong>URLInput:</strong> Web page loading interface</li>
+            <li><strong>ModelStatus:</strong> AI model loading status</li>
+            <li><strong>SearchInput:</strong> Search query input field</li>
+            <li><strong>SearchResults:</strong> Results display</li>
           </ul>
         </div>
 
@@ -63,10 +63,10 @@ const Description = () => {
         }}>
           <h4 style={{ margin: '0 0 15px 0', color: '#333' }}>AI/ML Backend (Browser)</h4>
           <ul style={{ margin: 0, paddingLeft: '20px', color: '#666' }}>
-            <li><strong>Transformers.js:</strong> Выполнение моделей в браузере</li>
-            <li><strong>WebAssembly:</strong> Высокопроизводительные вычисления</li>
-            <li><strong>Embeddings:</strong> Векторные представления текста</li>
-            <li><strong>Cosine Similarity:</strong> Метрика схожести</li>
+            <li><strong>Transformers.js:</strong> Running models in browser</li>
+            <li><strong>WebAssembly:</strong> High-performance computations</li>
+            <li><strong>Embeddings:</strong> Vector text representations</li>
+            <li><strong>Cosine Similarity:</strong> Similarity metric</li>
           </ul>
         </div>
       </div>
@@ -74,7 +74,7 @@ const Description = () => {
       {/* Algorithm Description */}
       <div style={{ marginBottom: '40px' }}>
         <h3 style={{ color: '#1976d2', borderBottom: '2px solid #1976d2', paddingBottom: '10px' }}>
-          🧮 Алгоритм работы
+          🧮 Algorithm Workflow
         </h3>
         
         <div style={{
@@ -87,10 +87,10 @@ const Description = () => {
             padding: '15px',
             borderRadius: '5px'
           }}>
-            <strong style={{ color: '#2e7d32' }}>Шаг 1: Инициализация</strong>
+            <strong style={{ color: '#2e7d32' }}>Step 1: Initialization</strong>
             <p style={{ margin: '10px 0 0 0', color: '#333' }}>
-              Загрузка AI модели (Sentence Transformers) через CDN с fallback механизмом.
-              Модель кешируется в браузере для последующего использования.
+              Loading AI model (Sentence Transformers) via CDN with fallback mechanism.
+              Model is cached in browser for subsequent use.
             </p>
           </div>
 
@@ -100,10 +100,10 @@ const Description = () => {
             padding: '15px',
             borderRadius: '5px'
           }}>
-            <strong style={{ color: '#ef6c00' }}>Шаг 2: Индексация</strong>
+            <strong style={{ color: '#ef6c00' }}>Step 2: Indexing</strong>
             <p style={{ margin: '10px 0 0 0', color: '#333' }}>
-              Загрузка веб-страниц, извлечение текста, разбиение на чанки (chunks) 
-              и создание векторных представлений (embeddings) для каждого фрагмента.
+              Loading web pages, extracting text, splitting into chunks 
+              and creating vector representations (embeddings) for each fragment.
             </p>
           </div>
 
@@ -113,10 +113,10 @@ const Description = () => {
             padding: '15px',
             borderRadius: '5px'
           }}>
-            <strong style={{ color: '#7b1fa2' }}>Шаг 3: Поиск</strong>
+            <strong style={{ color: '#7b1fa2' }}>Step 3: Search</strong>
             <p style={{ margin: '10px 0 0 0', color: '#333' }}>
-              Создание embedding для поискового запроса, вычисление cosine similarity 
-              со всеми индексированными чанками и ранжирование результатов.
+              Creating embedding for search query, calculating cosine similarity 
+              with all indexed chunks and ranking results.
             </p>
           </div>
 
@@ -126,10 +126,10 @@ const Description = () => {
             padding: '15px',
             borderRadius: '5px'
           }}>
-            <strong style={{ color: '#0277bd' }}>Шаг 4: Представление</strong>
+            <strong style={{ color: '#0277bd' }}>Step 4: Presentation</strong>
             <p style={{ margin: '10px 0 0 0', color: '#333' }}>
-              Группировка результатов по страницам, выделение релевантных фрагментов 
-              и отображение с подсветкой ключевых терминов.
+              Grouping results by pages, highlighting relevant fragments 
+              and displaying with key term highlighting.
             </p>
           </div>
         </div>

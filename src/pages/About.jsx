@@ -15,7 +15,7 @@ const About = () => {
         marginBottom: '30px',
         fontSize: '2.5rem'
       }}>
-        🤖 О нашем проекте
+        🤖 About Our Project
       </h1>
       
       <div style={{
@@ -28,8 +28,8 @@ const About = () => {
           Browser-Based Semantic Search
         </h2>
         <p style={{ fontSize: '18px', marginBottom: '20px' }}>
-          Это инновационное решение для семантического поиска, которое работает 
-          полностью в браузере пользователя без отправки данных на внешние серверы.
+          This is an innovative semantic search solution that works 
+          entirely in the user's browser without sending data to external servers.
         </p>
       </div>
 
@@ -41,14 +41,14 @@ const About = () => {
           borderRadius: '5px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#28a745' }}>
-            🚀 Ключевые особенности
+            🚀 Key Features
           </h3>
           <ul style={{ margin: 0, paddingLeft: '20px' }}>
-            <li>Полностью клиентское решение - никаких серверов</li>
-            <li>AI-powered поиск с использованием Transformers.js</li>
-            <li>Семантический поиск по смыслу, а не по ключевым словам</li>
-            <li>Автоматическая индексация реальных веб-страниц</li>
-            <li>Поддержка множественных источников данных</li>
+            <li>Fully client-side solution - no servers needed</li>
+            <li>AI-powered search using Transformers.js</li>
+            <li>Semantic search by meaning, not just keywords</li>
+            <li>Automatic indexing of real web pages</li>
+            <li>Support for multiple data sources</li>
           </ul>
         </div>
 
@@ -59,7 +59,7 @@ const About = () => {
           borderRadius: '5px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#856404' }}>
-            ⚡ Технологический стек
+            ⚡ Technology Stack
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px' }}>
             <div>
@@ -88,25 +88,25 @@ const About = () => {
           borderRadius: '5px'
         }}>
           <h3 style={{ margin: '0 0 15px 0', color: '#721c24' }}>
-            🎯 Применение
+            🎯 Applications
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '15px' }}>
             <div>
-              <strong>📚 Для образования:</strong>
+              <strong>📚 For Education:</strong>
               <p style={{ margin: '5px 0', fontSize: '14px' }}>
-                Поиск по учебным материалам, документации, научным статьям
+                Search through educational materials, documentation, scientific articles
               </p>
             </div>
             <div>
-              <strong>💼 Для бизнеса:</strong>
+              <strong>💼 For Business:</strong>
               <p style={{ margin: '5px 0', fontSize: '14px' }}>
-                Поиск по корпоративным документам, базам знаний, FAQ
+                Search through corporate documents, knowledge bases, FAQs
               </p>
             </div>
             <div>
-              <strong>🌐 Для веб-сайтов:</strong>
+              <strong>🌐 For Websites:</strong>
               <p style={{ margin: '5px 0', fontSize: '14px' }}>
-                Умный поиск по контенту сайта без настройки сервера
+                Smart search through website content without server setup
               </p>
             </div>
           </div>
@@ -121,11 +121,11 @@ const About = () => {
         textAlign: 'center'
       }}>
         <h3 style={{ margin: '0 0 15px 0', color: '#0c5460' }}>
-          🔒 Приватность и безопасность
+          🔒 Privacy and Security
         </h3>
         <p style={{ margin: '0', fontSize: '16px', color: '#0c5460' }}>
-          Все вычисления происходят локально в вашем браузере. 
-          Ваши данные никогда не покидают ваше устройство!
+          All computations happen locally in your browser. 
+          Your data never leaves your device!
         </p>
       </div>
     </div>
