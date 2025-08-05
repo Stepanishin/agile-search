@@ -62,13 +62,18 @@ External page fetching uses multiple CORS proxy services as fallbacks:
 - allorigins.win, corsproxy.io, cors-anywhere.herokuapp.com, thingproxy.freeboard.io
 
 ### SPA Content Extraction
-The `loadAllSPAPages` function programmatically navigates between routes to extract content from each page, requiring careful timing and state management.
+**Updated Implementation**: The app now uses static component rendering via `staticContentExtractor.js` instead of programmatic navigation. This approach:
+- Renders React components directly in hidden DOM elements
+- Extracts content without visible page transitions
+- Provides faster, more reliable content extraction
+- Uses `loadAllSPAPagesStatically()` function from `src/utils/staticContentExtractor.js`
 
 ## File Structure Highlights
 
 - `src/hooks/useTransformers.js` - ML model initialization and embedding generation
 - `src/hooks/useSearch.js` - Search indexing and query processing
-- `src/utils/pageFetcher.js` - Web scraping and SPA content extraction utilities
+- `src/utils/pageFetcher.js` - Web scraping utilities with CORS proxy fallbacks
+- `src/utils/staticContentExtractor.js` - **New**: Static React component rendering for SPA content extraction
 - `src/utils/searchUtils.js` - Search utility functions (chunking, similarity calculation)
 - `src/components/BrowserSearch.jsx` - Main search interface component
 
@@ -77,4 +82,17 @@ The `loadAllSPAPages` function programmatically navigates between routes to extr
 - The app uses React Router for SPA navigation
 - All search operations are asynchronous and include proper loading states
 - Error handling includes retry logic for both ML model loading and web scraping
-- Russian comments are present in the codebase alongside English variable names
+- **Language Migration**: The codebase is being migrated from Russian to English text content
+- When using JSX syntax in utility files, use `React.createElement()` instead of JSX to avoid syntax errors
+
+## Critical Implementation Details
+
+### Static Content Extraction
+- Use `staticContentExtractor.js` instead of programmatic navigation for SPA pages
+- Components are rendered using `React.createElement()` to avoid JSX parsing issues
+- Fallback titles are defined for each page component
+
+### Search Hook Behavior
+- `useSearch` hook automatically indexes pages when model is initialized
+- Promise-based indexing with proper completion handling
+- `setIsAutoIndexed(true)` only called after successful indexing completion
