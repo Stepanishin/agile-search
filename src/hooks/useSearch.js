@@ -127,6 +127,8 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
     indexPages(pages);
   }, [clearIndex, indexPages]);
 
+  console.log(indexStats);
+
   return {
     isIndexing,
     indexStats,

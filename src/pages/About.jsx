@@ -3,7 +3,7 @@ import React from 'react';
 const About = () => {
   return (
     <div style={{ 
-      maxWidth: '800px', 
+      maxWidth: '100%', 
       margin: '0 auto', 
       padding: '40px 20px', 
       fontFamily: 'Arial, sans-serif',

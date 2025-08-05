@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { fetchMultiplePages, DEMO_URLS } from '../utils/pageFetcher';
+import { fetchMultiplePages, DEMO_URLS, extractCurrentPageContent, loadAllSPAPages } from '../utils/pageFetcher';
 
 /**
  * Компонент для ввода URL и получения реальных страниц
@@ -11,6 +11,62 @@ const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
 
   const handleLoadDemoPages = async () => {
     await handleFetchPages(DEMO_URLS);
+  };
+
+  const handleLoadCurrentPage = async () => {
+    setIsLoading(true);
+    setProgress({ current: 0, total: 1, status: 'starting' });
+
+    try {
+      setProgress({ current: 1, total: 1, status: 'fetching', url: window.location.href });
+      
+      const currentPageData = extractCurrentPageContent();
+      const results = [currentPageData];
+      const errors = [];
+
+      setLastResults({ results, errors });
+      onPagesLoaded(results);
+      
+      setProgress({ current: 1, total: 1, status: 'completed' });
+      
+    } catch (error) {
+      console.error('Failed to load current page:', error);
+      const errors = [{ url: window.location.href, error: error.message }];
+      setLastResults({ results: [], errors });
+      setProgress({ status: 'error', message: error.message });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleLoadAllSPAPages = async () => {
+    setIsLoading(true);
+    setProgress({ current: 0, total: 4, status: 'starting' });
+
+    try {
+      const { results, errors } = await loadAllSPAPages((progressInfo) => {
+        setProgress({
+          ...progressInfo,
+          status: progressInfo.status,
+          pageName: progressInfo.pageName
+        });
+      });
+
+      setLastResults({ results, errors });
+      
+      if (results.length > 0) {
+        onPagesLoaded(results);
+        setProgress({ current: results.length, total: 4, status: 'completed' });
+      } else {
+        setProgress({ status: 'error', message: 'No SPA pages could be loaded' });
+      }
+
+    } catch (error) {
+      console.error('Failed to load SPA pages:', error);
+      setProgress({ status: 'error', message: error.message });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleFetchPages = async (urlList = null) => {
@@ -51,6 +107,27 @@ const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
       <h3 style={{ margin: '0 0 15px 0', color: '#333' }}>
         🌐 Load Real Web Pages
       </h3>
+      
+      {/* SPA Warning */}
+      <div style={{
+        backgroundColor: '#fff3cd',
+        border: '1px solid #ffeaa7',
+        borderRadius: '5px',
+        padding: '15px',
+        marginBottom: '15px',
+        fontSize: '13px'
+      }}>
+        <div style={{ fontWeight: 'bold', color: '#856404', marginBottom: '8px' }}>
+          ⚠️ Важно о React страницах (SPA)
+        </div>
+        <div style={{ color: '#856404' }}>
+          React страницы этого приложения (About, Info, Description) рендерятся динамически в браузере. 
+          Используйте <strong>"🔄 Load All SPA Pages"</strong> для загрузки всех страниц приложения 
+          или <strong>"📄 Load Current Page"</strong> для текущей страницы.
+          <br />
+          <strong>💡 Совет:</strong> Откройте консоль браузера (F12) для детального логирования процесса загрузки.
+        </div>
+      </div>
       
       {/* URL Input Area */}
       <div style={{ marginBottom: '15px' }}>
@@ -111,6 +188,57 @@ https://example.com/page3"
           {isLoading ? '⏳ Loading...' : '🎯 Load Demo Pages'}
         </button>
 
+        <button
+          onClick={handleLoadCurrentPage}
+          disabled={isLoading}
+          style={{
+            backgroundColor: isLoading ? '#6c757d' : '#17a2b8',
+            color: 'white',
+            border: 'none',
+            padding: '10px 20px',
+            borderRadius: '5px',
+            cursor: isLoading ? 'not-allowed' : 'pointer',
+            fontSize: '14px',
+            fontWeight: '500'
+          }}
+        >
+          {isLoading ? '⏳ Loading...' : '📄 Load Current Page'}
+        </button>
+
+        <button
+          onClick={handleLoadAllSPAPages}
+          disabled={isLoading}
+          style={{
+            backgroundColor: isLoading ? '#6c757d' : '#6f42c1',
+            color: 'white',
+            border: 'none',
+            padding: '10px 20px',
+            borderRadius: '5px',
+            cursor: isLoading ? 'not-allowed' : 'pointer',
+            fontSize: '14px',
+            fontWeight: '500'
+          }}
+        >
+          {isLoading ? '⏳ Loading...' : '🔄 Load All SPA Pages'}
+        </button>
+
+        <button
+          onClick={() => console.clear()}
+          disabled={isLoading}
+          style={{
+            backgroundColor: isLoading ? '#6c757d' : '#6c757d',
+            color: 'white',
+            border: 'none',
+            padding: '8px 16px',
+            borderRadius: '5px',
+            cursor: isLoading ? 'not-allowed' : 'pointer',
+            fontSize: '12px',
+            fontWeight: '500'
+          }}
+        >
+          🧹 Clear Console
+        </button>
+
         {urls && (
           <button
             onClick={() => setUrls('')}
@@ -148,7 +276,11 @@ https://example.com/page3"
           {progress.status === 'fetching' && (
             <div>
               <div style={{ marginBottom: '8px', color: '#333' }}>
-                📡 Fetching ({progress.current}/{progress.total}): {progress.url}
+                {progress.pageName ? (
+                  <>📡 Loading ({progress.current}/{progress.total}): {progress.pageName} Page</>
+                ) : (
+                  <>📡 Fetching ({progress.current}/{progress.total}): {progress.url}</>
+                )}
               </div>
               <div style={{
                 backgroundColor: '#e9ecef',
@@ -168,7 +300,7 @@ https://example.com/page3"
           
           {progress.status === 'success' && (
             <div style={{ color: '#28a745' }}>
-              ✅ Successfully loaded: {progress.data.title} ({progress.data.wordCount} words)
+              ✅ Successfully loaded: {progress.pageName ? `${progress.pageName} Page` : progress.data.title} ({progress.data.wordCount} words)
             </div>
           )}
           
@@ -179,8 +311,13 @@ https://example.com/page3"
           )}
           
           {progress.status === 'completed' && (
-            <div style={{ color: '#28a745' }}>
-              🎉 Completed! Loaded {progress.current} pages successfully.
+            <div style={{ color: '#28a745', fontWeight: 'bold' }}>
+              🎉 Loading completed! {lastResults?.results?.length || 0} pages successfully loaded.
+              {lastResults?.results?.length > 0 && (
+                <div style={{ fontSize: '12px', marginTop: '5px', color: '#666' }}>
+                  Total words indexed: {lastResults.results.reduce((sum, page) => sum + (page.wordCount || 0), 0)} words
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -240,8 +377,10 @@ https://example.com/page3"
         lineHeight: '1.4'
       }}>
         💡 <strong>Tips:</strong> 
-        <br />• Some sites may block requests due to CORS policies
-        <br />• Try "Demo Pages" for guaranteed working examples
+        <br />• <strong>"🔄 Load All SPA Pages"</strong> automatically loads Home, About, Info, Description pages
+        <br />• <strong>"📄 Load Current Page"</strong> extracts content from the currently visible page
+        <br />• <strong>"🎯 Demo Pages"</strong> loads guaranteed working external examples  
+        <br />• Some external sites may block requests due to CORS policies
         <br />• Loading may take 10-30 seconds depending on page size
         <br />• Pages are parsed to extract main text content only
       </div>

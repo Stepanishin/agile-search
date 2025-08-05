@@ -63,7 +63,7 @@ const BrowserSearch = () => {
 
   return (
     <div style={{ 
-      maxWidth: '800px', 
+      maxWidth: '100%', 
       margin: '0 auto', 
       padding: '20px', 
       fontFamily: 'Arial, sans-serif' 

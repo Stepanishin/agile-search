@@ -209,12 +209,244 @@ export const fetchMultiplePages = async (urls, onProgress = null) => {
 };
 
 /**
+ * Извлекает контент текущей страницы браузера
+ * @returns {Object} - Объект с данными текущей страницы
+ */
+export const extractCurrentPageContent = () => {
+  try {
+    // Убираем навигацию и служебные элементы
+    const elementsToRemove = document.querySelectorAll('nav, .navigation, header, footer');
+    const tempContainer = document.createElement('div');
+    tempContainer.innerHTML = document.body.innerHTML;
+    
+    // Удаляем ненужные элементы из копии
+    const tempElementsToRemove = tempContainer.querySelectorAll('nav, .navigation, header, footer, script, style');
+    tempElementsToRemove.forEach(el => el.remove());
+    
+    // Ищем основной контент
+    let mainContent = tempContainer.querySelector('main, [role="main"], .main-content');
+    if (!mainContent) {
+      mainContent = tempContainer;
+    }
+    
+    const content = mainContent.textContent || mainContent.innerText || '';
+    const cleanContent = content.replace(/\s+/g, ' ').trim();
+    
+    console.log(`📝 Extracted content length: ${cleanContent.length} characters`);
+    console.log(`📝 First 200 chars: "${cleanContent.substring(0, 200)}..."`);
+    
+    if (cleanContent.length < 50) {
+      throw new Error(`Current page content is too short (${cleanContent.length} chars): "${cleanContent}"`);
+    }
+    
+    return {
+      url: window.location.href,
+      title: document.title || 'Current Page',
+      content: cleanContent,
+      method: 'current-page',
+      timestamp: new Date().toISOString(),
+      wordCount: cleanContent.split(/\s+/).length
+    };
+    
+  } catch (error) {
+    throw new Error(`Failed to extract current page: ${error.message}`);
+  }
+};
+
+/**
+ * Программно переходит на страницу, извлекает контент и возвращается
+ * @param {string} path - Путь к странице (например, '/about')
+ * @returns {Promise<Object>} - Данные страницы
+ */
+const extractPageContentWithNavigation = async (path) => {
+  return new Promise((resolve, reject) => {
+    const originalPath = window.location.pathname;
+    console.log(`🔄 Navigating from ${originalPath} to ${path}`);
+    
+    let navigationCompleted = false;
+    let timeoutId;
+    
+    const cleanup = () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      navigationCompleted = true;
+    };
+    
+    const returnToOriginal = () => {
+      console.log(`🔙 Returning to original path: ${originalPath}`);
+      window.history.pushState({}, '', originalPath);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    };
+    
+    // Функция для извлечения контента с retry логикой
+    const tryExtractContent = async (attempt = 1) => {
+      console.log(`📄 Attempting to extract content from ${path} (attempt ${attempt})`);
+      
+      try {
+        // Проверяем, что мы действительно на нужной странице
+        if (window.location.pathname !== path) {
+          throw new Error(`Still not on target path. Current: ${window.location.pathname}, Target: ${path}`);
+        }
+        
+        // Ждем немного дольше для надежности
+        await new Promise(resolve => setTimeout(resolve, 300));
+        
+        // Проверяем наличие контента в main или body
+        const mainElement = document.querySelector('main');
+        if (!mainElement) {
+          throw new Error('Main element not found, page may not be rendered yet');
+        }
+        
+        const pageData = extractCurrentPageContent();
+        console.log(`✅ Successfully extracted content from ${path}:`, {
+          title: pageData.title,
+          wordCount: pageData.wordCount,
+          contentLength: pageData.content.length
+        });
+        
+        returnToOriginal();
+        cleanup();
+        resolve(pageData);
+        
+      } catch (error) {
+        console.log(`❌ Failed to extract content (attempt ${attempt}):`, error.message);
+        
+        if (attempt < 3 && !navigationCompleted) {
+          // Повторная попытка
+          setTimeout(() => tryExtractContent(attempt + 1), 200);
+        } else {
+          returnToOriginal();
+          cleanup();
+          reject(new Error(`Failed to extract content after ${attempt} attempts: ${error.message}`));
+        }
+      }
+    };
+    
+    // Программно переходим на целевую страницу
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    
+    // Ждем немного для навигации, затем пытаемся извлечь контент
+    setTimeout(() => {
+      if (!navigationCompleted) {
+        tryExtractContent();
+      }
+    }, 500); // Увеличенное время ожидания
+    
+    // Общий таймаут
+    timeoutId = setTimeout(() => {
+      if (!navigationCompleted) {
+        console.log(`⏰ Navigation timeout for ${path}`);
+        returnToOriginal();
+        cleanup();
+        reject(new Error(`Navigation timeout for ${path}`));
+      }
+    }, 5000); // Увеличен до 5 секунд
+  });
+};
+
+/**
+ * Загружает контент всех SPA страниц приложения
+ * @param {Function} onProgress - Callback для отслеживания прогресса
+ * @returns {Promise<Object>} - Результаты загрузки
+ */
+export const loadAllSPAPages = async (onProgress = null) => {
+  const spaPages = [
+    { path: '/', name: 'Home' },
+    { path: '/about', name: 'About' },
+    { path: '/info', name: 'Info' },
+    { path: '/description', name: 'Description' }
+  ];
+  
+  const results = [];
+  const errors = [];
+  
+  console.log(`🚀 Starting to load ${spaPages.length} SPA pages...`);
+  
+  for (let i = 0; i < spaPages.length; i++) {
+    const page = spaPages[i];
+    console.log(`📄 Processing page ${i + 1}/${spaPages.length}: ${page.name} (${page.path})`);
+    
+    try {
+      if (onProgress) {
+        onProgress({ 
+          current: i + 1, 
+          total: spaPages.length, 
+          url: window.location.origin + page.path,
+          status: 'fetching',
+          pageName: page.name
+        });
+      }
+      
+      let pageData;
+      
+      if (window.location.pathname === page.path) {
+        // Если уже на нужной странице, просто извлекаем контент
+        console.log(`📍 Already on ${page.path}, extracting current content`);
+        pageData = extractCurrentPageContent();
+      } else {
+        // Иначе переходим программно
+        console.log(`🔄 Need to navigate to ${page.path}`);
+        pageData = await extractPageContentWithNavigation(page.path);
+      }
+      
+      // Обновляем данные для лучшей идентификации
+      pageData.url = window.location.origin + page.path;
+      pageData.title = `${page.name} Page - ${pageData.title}`;
+      
+      results.push(pageData);
+      console.log(`✅ Successfully processed ${page.name}: ${pageData.wordCount} words`);
+      
+      if (onProgress) {
+        onProgress({ 
+          current: i + 1, 
+          total: spaPages.length, 
+          url: pageData.url,
+          status: 'success',
+          data: pageData,
+          pageName: page.name
+        });
+      }
+      
+      // Пауза между переходами для стабильности
+      if (i < spaPages.length - 1) { // Не ждем после последней страницы
+        console.log(`⏳ Waiting 800ms before next page...`);
+        await new Promise(resolve => setTimeout(resolve, 800));
+      }
+      
+    } catch (error) {
+      console.error(`❌ Failed to process ${page.name}:`, error);
+      const errorInfo = { 
+        url: window.location.origin + page.path, 
+        error: error.message,
+        pageName: page.name
+      };
+      errors.push(errorInfo);
+      
+      if (onProgress) {
+        onProgress({ 
+          current: i + 1, 
+          total: spaPages.length, 
+          url: window.location.origin + page.path,
+          status: 'error',
+          error: error.message,
+          pageName: page.name
+        });
+      }
+    }
+  }
+  
+  console.log(`🏁 Finished loading SPA pages. Success: ${results.length}, Errors: ${errors.length}`);
+  
+  return { results, errors };
+};
+
+/**
  * Демо URL для тестирования
  */
 export const DEMO_URLS = [
   'https://en.wikipedia.org/wiki/Artificial_intelligence',
   'https://en.wikipedia.org/wiki/Machine_learning',
   'https://en.wikipedia.org/wiki/Natural_language_processing',
-  'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
-  'https://react.dev/learn/thinking-in-react'
+  'https://react.dev/learn/thinking-in-react',
+  'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction'
 ];
