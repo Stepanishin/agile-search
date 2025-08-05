@@ -21,7 +21,17 @@ export const splitIntoChunks = (text, maxLength = 300) => {
   }
   
   if (currentChunk) chunks.push(currentChunk.trim());
-  return chunks.filter(chunk => chunk.length > 30);
+  
+  const filteredChunks = chunks.filter(chunk => chunk.length > 30);
+  
+  // Debug: показываем чанки которые содержат "working principles"
+  filteredChunks.forEach((chunk, i) => {
+    if (chunk.toLowerCase().includes('working principles')) {
+      console.log(`📝 Found "working principles" in chunk ${i + 1}:`, chunk.substring(0, 150) + '...');
+    }
+  });
+  
+  return filteredChunks;
 };
 
 /**
@@ -67,12 +77,22 @@ export const highlightQuery = (text, query) => {
  * @param {number} maxResults - Максимальное количество результатов
  * @returns {Array} - Сгруппированные результаты
  */
-export const groupResultsByPage = (results, threshold = 0.3, maxResults = 8) => {
+export const groupResultsByPage = (results, threshold = 0.05, maxResults = 8) => {
+  // Debug: показываем все similarity scores
+  console.log('🔍 Search results with similarity scores:');
+  results.forEach((item, i) => {
+    if (i < 5) { // Показываем топ 5
+      console.log(`${i + 1}. ${item.similarity.toFixed(3)} - "${item.text.substring(0, 100)}..."`);
+    }
+  });
+  
   // Фильтруем и сортируем результаты
   const topResults = results
     .filter(item => item.similarity > threshold)
     .sort((a, b) => b.similarity - a.similarity)
     .slice(0, maxResults);
+  
+  console.log(`📊 Found ${topResults.length} results above threshold ${threshold}`);
   
   // Группируем по страницам
   const groupedResults = {};

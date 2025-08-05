@@ -157,7 +157,7 @@ const Description = () => {
 
           <h4 style={{ margin: '20px 0 15px 0', color: '#333' }}>AI модель</h4>
           <ul style={{ margin: '0 0 20px 0', paddingLeft: '20px', color: '#666' }}>
-            <li>Используется модель all-MiniLM-L6-v2</li>
+            <li>Uses all-distilroberta-v1 model</li>
             <li>Размер модели: ~25MB</li>
             <li>Выходная размерность: 384 измерения</li>
             <li>Поддержка многих языков, включая русский</li>
