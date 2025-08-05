@@ -15,7 +15,7 @@ const ProjectInfo = ({ pagesCount = 6 }) => {
     }}>
       <h4 style={{ marginTop: 0 }}>How it works:</h4>
       <ol style={{ paddingLeft: '20px', lineHeight: '1.6' }}>
-        <li>After AI model loads, {pagesCount} sample pages are automatically indexed</li>
+        <li>{pagesCount > 0 ? `After loading ${pagesCount} real web pages, they are automatically indexed` : 'Load real web pages from URLs, then they are automatically indexed'}</li>
         <li>Content is split into chunks and converted to embeddings using AI</li>
         <li>Search queries are converted to embeddings and compared using cosine similarity</li>
         <li>Results are ranked by relevance and grouped by page</li>

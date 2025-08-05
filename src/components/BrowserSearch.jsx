@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTransformers, useSearch } from '../hooks';
-import { testPages } from '../utils';
 import ModelStatus from './ModelStatus';
+import URLInput from './URLInput';
 import IndexingControls from './IndexingControls';
 import SearchInput from './SearchInput';
 import SearchResults from './SearchResults';
@@ -12,6 +12,8 @@ import ProjectInfo from './ProjectInfo';
  */
 const BrowserSearch = () => {
   const [query, setQuery] = useState('');
+  const [realPages, setRealPages] = useState([]);
+  const [isLoadingPages, setIsLoadingPages] = useState(false);
   
   // Хук для работы с Transformers.js
   const {
@@ -33,16 +35,29 @@ const BrowserSearch = () => {
     reindexPages,
     performSearch,
     hasIndex
-  } = useSearch(createEmbedding, testPages, isInitialized);
+  } = useSearch(createEmbedding, realPages, isInitialized);
 
   // Обработчики событий
+  const handlePagesLoaded = (pages) => {
+    setRealPages(pages);
+    console.log(`Loaded ${pages.length} real pages for indexing`);
+  };
+
   const handleReindex = () => {
-    reindexPages(testPages);
+    if (realPages.length > 0) {
+      reindexPages(realPages);
+    }
   };
 
   const handleSearch = () => {
     if (query.trim()) {
       performSearch(query);
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      handleSearch();
     }
   };
 
@@ -70,24 +85,38 @@ const BrowserSearch = () => {
         onRetry={initializeEmbedder}
       />
 
+      {/* Загрузка реальных страниц */}
+      {isInitialized && (
+        <URLInput
+          onPagesLoaded={handlePagesLoaded}
+          isLoading={isLoadingPages}
+          setIsLoading={setIsLoadingPages}
+        />
+      )}
+
       {/* Управление индексацией */}
-      <IndexingControls
-        isIndexing={isIndexing}
-        indexStats={indexStats}
-        isAutoIndexed={isAutoIndexed}
-        onReindex={handleReindex}
-        isInitialized={isInitialized}
-        pagesCount={testPages.length}
-      />
+      {realPages.length > 0 && (
+        <IndexingControls
+          isIndexing={isIndexing}
+          indexStats={indexStats}
+          isAutoIndexed={isAutoIndexed}
+          onReindex={handleReindex}
+          isInitialized={isInitialized}
+          pagesCount={realPages.length}
+        />
+      )}
       
       {/* Поле поиска */}
-      <SearchInput
-        query={query}
-        onChange={setQuery}
-        onSearch={handleSearch}
-        loading={searchLoading}
-        hasIndex={hasIndex}
-      />
+      {indexStats.chunks > 0 && (
+        <SearchInput
+          query={query}
+          onChange={setQuery}
+          onSearch={handleSearch}
+          onKeyPress={handleKeyPress}
+          loading={searchLoading}
+          hasIndex={hasIndex}
+        />
+      )}
 
       {/* Результаты поиска */}
       <SearchResults
@@ -98,7 +127,7 @@ const BrowserSearch = () => {
       />
 
       {/* Информация о проекте */}
-      <ProjectInfo pagesCount={testPages.length} />
+      <ProjectInfo pagesCount={realPages.length} />
     </div>
   );
 };
