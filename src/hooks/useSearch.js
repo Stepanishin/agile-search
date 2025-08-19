@@ -103,7 +103,7 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
       }));
       
       // Группируем результаты по страницам
-      const groupedResults = groupResultsByPage(similarities);
+      const groupedResults = groupResultsByPage(similarities, 0.05, 8, query);
       
       setResults(groupedResults);
       setLoading(false);

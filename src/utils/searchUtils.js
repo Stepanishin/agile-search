@@ -77,17 +77,43 @@ export const highlightQuery = (text, query) => {
  * @param {number} maxResults - Максимальное количество результатов
  * @returns {Array} - Сгруппированные результаты
  */
-export const groupResultsByPage = (results, threshold = 0.05, maxResults = 8) => {
+export const groupResultsByPage = (results, threshold = 0.05, maxResults = 8, query = '') => {
   // Debug: показываем все similarity scores
   console.log('🔍 Search results with similarity scores:');
   results.forEach((item, i) => {
     if (i < 5) { // Показываем топ 5
-      console.log(`${i + 1}. ${item.similarity.toFixed(3)} - "${item.text.substring(0, 100)}..."`);
+      const hasExactMatch = query && item.text.toLowerCase().includes(query.toLowerCase());
+      const exactMatchIndicator = hasExactMatch ? ' ✅ EXACT MATCH' : '';
+      console.log(`${i + 1}. ${item.similarity.toFixed(3)} - "${item.text.substring(0, 100)}..."${exactMatchIndicator}`);
     }
   });
   
+  // Hybrid search: boost exact keyword matches
+  const enhancedResults = results.map(item => {
+    const queryWords = query.toLowerCase().split(' ').filter(word => word.length > 2);
+    let keywordBoost = 0;
+    
+    // Check for exact phrase match
+    if (query && item.text.toLowerCase().includes(query.toLowerCase())) {
+      keywordBoost += 0.3; // Big boost for exact phrase
+      console.log(`🎯 Exact phrase match found: "${query}" in chunk`);
+    }
+    
+    // Check for individual keyword matches
+    queryWords.forEach(word => {
+      if (item.text.toLowerCase().includes(word)) {
+        keywordBoost += 0.1; // Smaller boost per keyword
+      }
+    });
+    
+    return {
+      ...item,
+      similarity: Math.min(1.0, item.similarity + keywordBoost) // Cap at 1.0
+    };
+  });
+  
   // Фильтруем и сортируем результаты
-  const topResults = results
+  const topResults = enhancedResults
     .filter(item => item.similarity > threshold)
     .sort((a, b) => b.similarity - a.similarity)
     .slice(0, maxResults);
