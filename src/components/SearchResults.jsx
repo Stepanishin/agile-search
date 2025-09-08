@@ -28,7 +28,8 @@ const SearchResults = ({
               borderRadius: '8px',
               padding: '15px',
               marginBottom: '15px',
-              backgroundColor: '#f9f9f9'
+              backgroundColor: '#f9f9f9',
+              color: '#333'
             }}>
               <div style={{ 
                 display: 'flex', 

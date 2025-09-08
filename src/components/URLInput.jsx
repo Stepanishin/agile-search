@@ -340,7 +340,7 @@ https://example.com/page3"
             📊 Loading Results:
           </div>
           
-          <div style={{ marginBottom: '8px' }}>
+          <div style={{ marginBottom: '8px', color: '#28a745' }}>
             ✅ Successfully loaded: <strong>{lastResults.results.length}</strong> pages
           </div>
           
