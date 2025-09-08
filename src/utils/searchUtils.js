@@ -1,10 +1,10 @@
-// Утилиты для поиска и обработки текста
+// Utilities for search and text processing
 
 /**
- * Разбивает текст на чанки по предложениям
- * @param {string} text - Исходный текст
- * @param {number} maxLength - Максимальная длина чанка
- * @returns {string[]} - Массив чанков
+ * Splits text into chunks by sentences
+ * @param {string} text - Source text
+ * @param {number} maxLength - Maximum chunk length
+ * @returns {string[]} - Array of chunks
  */
 export const splitIntoChunks = (text, maxLength = 300) => {
   const sentences = text.split(/[.!?]+\s+/);
@@ -24,7 +24,7 @@ export const splitIntoChunks = (text, maxLength = 300) => {
   
   const filteredChunks = chunks.filter(chunk => chunk.length > 30);
   
-  // Debug: показываем чанки которые содержат "working principles"
+  // Debug: show chunks that contain "working principles"
   filteredChunks.forEach((chunk, i) => {
     if (chunk.toLowerCase().includes('working principles')) {
       console.log(`📝 Found "working principles" in chunk ${i + 1}:`, chunk.substring(0, 150) + '...');
@@ -35,10 +35,10 @@ export const splitIntoChunks = (text, maxLength = 300) => {
 };
 
 /**
- * Вычисляет косинусное сходство между двумя векторами
- * @param {number[]} a - Первый вектор
- * @param {number[]} b - Второй вектор
- * @returns {number} - Косинусное сходство
+ * Calculates cosine similarity between two vectors
+ * @param {number[]} a - First vector
+ * @param {number[]} b - Second vector
+ * @returns {number} - Cosine similarity
  */
 export const cosineSimilarity = (a, b) => {
   const dotProduct = a.reduce((sum, val, i) => sum + val * b[i], 0);
@@ -48,10 +48,10 @@ export const cosineSimilarity = (a, b) => {
 };
 
 /**
- * Подсвечивает слова запроса в тексте
- * @param {string} text - Исходный текст
- * @param {string} query - Поисковый запрос
- * @returns {string} - Текст с подсветкой
+ * Highlights query words in text
+ * @param {string} text - Source text
+ * @param {string} query - Search query
+ * @returns {string} - Text with highlighting
  */
 export const highlightQuery = (text, query) => {
   if (!query) return text;
@@ -71,17 +71,17 @@ export const highlightQuery = (text, query) => {
 };
 
 /**
- * Группирует результаты поиска по страницам
- * @param {Array} results - Массив результатов с similarity
- * @param {number} threshold - Порог similarity для фильтрации
- * @param {number} maxResults - Максимальное количество результатов
- * @returns {Array} - Сгруппированные результаты
+ * Groups search results by pages
+ * @param {Array} results - Array of results with similarity
+ * @param {number} threshold - Similarity threshold for filtering
+ * @param {number} maxResults - Maximum number of results
+ * @returns {Array} - Grouped results
  */
 export const groupResultsByPage = (results, threshold = 0.05, maxResults = 8, query = '') => {
-  // Debug: показываем все similarity scores
+  // Debug: show all similarity scores
   console.log('🔍 Search results with similarity scores:');
   results.forEach((item, i) => {
-    if (i < 5) { // Показываем топ 5
+    if (i < 5) { // Show top 5
       const hasExactMatch = query && item.text.toLowerCase().includes(query.toLowerCase());
       const exactMatchIndicator = hasExactMatch ? ' ✅ EXACT MATCH' : '';
       console.log(`${i + 1}. ${item.similarity.toFixed(3)} - "${item.text.substring(0, 100)}..."${exactMatchIndicator}`);
@@ -112,7 +112,7 @@ export const groupResultsByPage = (results, threshold = 0.05, maxResults = 8, qu
     };
   });
   
-  // Фильтруем и сортируем результаты
+  // Filter and sort results
   const topResults = enhancedResults
     .filter(item => item.similarity > threshold)
     .sort((a, b) => b.similarity - a.similarity)
@@ -120,7 +120,7 @@ export const groupResultsByPage = (results, threshold = 0.05, maxResults = 8, qu
   
   console.log(`📊 Found ${topResults.length} results above threshold ${threshold}`);
   
-  // Группируем по страницам
+  // Group by pages
   const groupedResults = {};
   topResults.forEach(result => {
     if (!groupedResults[result.url]) {
@@ -135,13 +135,13 @@ export const groupResultsByPage = (results, threshold = 0.05, maxResults = 8, qu
       text: result.text,
       similarity: result.similarity
     });
-    // Обновляем максимальную similarity для страницы
+    // Update maximum similarity for page
     if (result.similarity > groupedResults[result.url].maxSimilarity) {
       groupedResults[result.url].maxSimilarity = result.similarity;
     }
   });
   
-  // Конвертируем в массив и сортируем страницы по релевантности
+  // Convert to array and sort pages by relevance
   return Object.values(groupedResults)
     .sort((a, b) => b.maxSimilarity - a.maxSimilarity);
 };

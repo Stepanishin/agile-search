@@ -1,89 +1,89 @@
 # Browser-Based Search Components Architecture
 
-Этот проект реализует browser-based семантический поиск с помощью Transformers.js. Компоненты разбиты на логические части для лучшей читаемости и переиспользования.
+This project implements browser-based semantic search using Transformers.js. Components are split into logical parts for better readability and reusability.
 
-## 📁 Структура проекта
+## 📁 Project Structure
 
 ```
 src/
-├── components/          # React компоненты
-│   ├── BrowserSearch.jsx    # Главный компонент
-│   ├── ModelStatus.jsx      # Статус загрузки AI модели
-│   ├── IndexingControls.jsx # Управление индексацией
-│   ├── SearchInput.jsx      # Поле поиска
-│   ├── SearchResults.jsx    # Отображение результатов
-│   └── ProjectInfo.jsx      # Информация о проекте
+├── components/          # React components
+│   ├── BrowserSearch.jsx    # Main component
+│   ├── ModelStatus.jsx      # AI model loading status
+│   ├── IndexingControls.jsx # Indexing management
+│   ├── SearchInput.jsx      # Search input field
+│   ├── SearchResults.jsx    # Results display
+│   └── ProjectInfo.jsx      # Project information
 ├── hooks/               # Custom React hooks
-│   ├── useTransformers.js   # Работа с Transformers.js
-│   └── useSearch.js         # Логика поиска и индексации
-└── utils/               # Утилиты
-    ├── searchUtils.js       # Функции поиска и обработки текста
-    └── testData.js          # Тестовые данные
+│   ├── useTransformers.js   # Transformers.js integration
+│   └── useSearch.js         # Search and indexing logic
+└── utils/               # Utilities
+    ├── searchUtils.js       # Search and text processing functions
+    └── testData.js          # Test data
 ```
 
-## 🔧 Компоненты
+## 🔧 Components
 
-### BrowserSearch (главный)
-Оркестрирует все остальные компоненты, управляет состоянием приложения.
+### BrowserSearch (main)
+Orchestrates all other components, manages application state.
 
 ### ModelStatus
-Отображает статус загрузки AI модели:
-- ⏳ Загрузка
-- ✅ Успешно загружено
-- ❌ Ошибка с кнопкой повтора
+Displays AI model loading status:
+- ⏳ Loading
+- ✅ Successfully loaded
+- ❌ Error with retry button
 
 ### IndexingControls
-Управление процессом индексации:
-- Автоматическое отображение статуса индексации
-- Кнопка переиндексации (появляется после автоматической индексации)
-- Отображение статистики (количество страниц и чанков)
+Indexing process management:
+- Automatic indexing status display
+- Reindexing button (appears after automatic indexing)
+- Statistics display (number of pages and chunks)
 
 ### SearchInput
-Поле поиска с кнопкой:
-- Поддержка Enter для поиска
-- Подсказки по запросам
-- Индикатор загрузки
+Search field with button:
+- Enter key support for search
+- Query suggestions
+- Loading indicator
 
 ### SearchResults
-Отображение результатов поиска:
-- Группировка по страницам
-- Подсветка ключевых слов
-- Процент релевантности
-- Обработка пустых результатов
+Search results display:
+- Grouping by pages
+- Keyword highlighting
+- Relevance percentage
+- Empty results handling
 
 ### ProjectInfo
-Информационный блок о принципах работы приложения.
+Information block about application working principles.
 
 ## 🪝 Hooks
 
 ### useTransformers
-Управляет загрузкой и инициализацией Transformers.js:
-- Fallback на несколько CDN
-- Кэширование в window.transformers
-- Создание embeddings
+Manages Transformers.js loading and initialization:
+- Fallback to multiple CDNs
+- Caching in window.transformers
+- Creating embeddings
 
 ### useSearch
-Управляет поиском и индексацией:
-- **Автоматическая индексация** при загрузке модели
-- Разбиение текста на чанки
-- Создание индекса embeddings
-- Поиск с cosine similarity
-- Ручная переиндексация
+Manages search and indexing:
+- **Automatic indexing** when model loads
+- Text splitting into chunks
+- Creating embeddings index
+- Search with cosine similarity
+- Manual reindexing
 
-## 🛠 Утилиты
+## 🛠 Utilities
 
 ### searchUtils.js
-- `splitIntoChunks()` - разбиение текста на части
-- `cosineSimilarity()` - вычисление сходства векторов
-- `highlightQuery()` - подсветка слов в тексте
-- `groupResultsByPage()` - группировка результатов
+- `splitIntoChunks()` - text splitting into parts
+- `cosineSimilarity()` - vector similarity calculation
+- `highlightQuery()` - text word highlighting
+- `groupResultsByPage()` - results grouping
 
 ### testData.js
-Тестовые данные для демонстрации работы поиска.
+Test data for search functionality demonstration.
 
-## 🚀 Использование
+## 🚀 Usage
 
-### Простое использование
+### Simple usage
 ```jsx
 import BrowserSearch from './components/BrowserSearch';
 
@@ -92,7 +92,7 @@ function App() {
 }
 ```
 
-### Кастомное использование с автоматической индексацией
+### Custom usage with automatic indexing
 ```jsx
 import { useTransformers, useSearch } from './hooks';
 import { testPages } from './utils';
@@ -101,24 +101,24 @@ const MySearch = () => {
   const { createEmbedding, isInitialized } = useTransformers();
   const { isIndexing, indexStats, performSearch } = useSearch(createEmbedding, testPages);
   
-  // Индексация запускается автоматически после загрузки модели!
+  // Indexing starts automatically after model loading!
   // ...
 };
 ```
 
-## 💡 Преимущества новой архитектуры
+## 💡 New Architecture Benefits
 
-1. **Модульность** - каждый компонент решает одну задачу
-2. **Автоматизация** - индексация запускается автоматически после загрузки модели
-3. **Переиспользование** - hooks и утилиты можно использовать отдельно
-4. **Тестируемость** - легко писать unit tests для каждого компонента
-5. **Читаемость** - код легче понимать и поддерживать
-6. **UX улучшения** - пользователю не нужно помнить о ручной индексации
-7. **Расширяемость** - просто добавлять новые функции
+1. **Modularity** - each component solves one task
+2. **Automation** - indexing starts automatically after model loading
+3. **Reusability** - hooks and utilities can be used separately
+4. **Testability** - easy to write unit tests for each component
+5. **Readability** - code is easier to understand and maintain
+6. **UX improvements** - user doesn't need to remember manual indexing
+7. **Extensibility** - simple to add new features
 
-## 🔄 Миграция с монолитного компонента
+## 🔄 Migration from Monolithic Component
 
-Весь функционал сохранен, но теперь логически разделен:
-- Состояние управляется в главном компоненте
-- Бизнес-логика вынесена в hooks
-- UI компоненты максимально простые и переиспользуемые
+All functionality is preserved, but now logically separated:
+- State is managed in the main component
+- Business logic is extracted to hooks
+- UI components are maximally simple and reusable

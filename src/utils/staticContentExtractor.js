@@ -1,5 +1,5 @@
 /**
- * Утилиты для статического извлечения контента из React компонентов
+ * Utilities for static content extraction from React components
  */
 
 import React from 'react';
@@ -7,15 +7,15 @@ import { createRoot } from 'react-dom/client';
 import { About, Info, Description } from '../pages';
 
 /**
- * Статически рендерит React компонент и извлекает его текстовый контент
- * @param {React.Component} Component - React компонент для рендеринга
- * @param {string} name - Имя компонента для логов
- * @returns {Promise<string>} - Извлеченный текстовый контент
+ * Statically renders React component and extracts its text content
+ * @param {React.Component} Component - React component to render
+ * @param {string} name - Component name for logs
+ * @returns {Promise<string>} - Extracted text content
  */
 const renderComponentToText = async (Component, name) => {
   return new Promise((resolve, reject) => {
     try {
-      // Создаем временный DOM элемент
+      // Create temporary DOM element
       const tempContainer = document.createElement('div');
       tempContainer.style.position = 'absolute';
       tempContainer.style.left = '-9999px';
@@ -26,19 +26,19 @@ const renderComponentToText = async (Component, name) => {
       
       document.body.appendChild(tempContainer);
       
-      // Создаем React root и рендерим компонент
+      // Create React root and render component
       const root = createRoot(tempContainer);
       
-      // Рендерим компонент
+      // Render component
       root.render(Component);
       
-      // Ждем рендеринга
+      // Wait for rendering
       setTimeout(() => {
         try {
-          // Извлекаем текстовый контент
+          // Extract text content
           const textContent = tempContainer.textContent || tempContainer.innerText || '';
           
-          // Очищаем контент
+          // Clean content
           const cleanedContent = textContent
             .replace(/\s+/g, ' ')
             .trim()
@@ -46,7 +46,7 @@ const renderComponentToText = async (Component, name) => {
           
           console.log(`📄 Extracted ${cleanedContent.length} characters from ${name} component`);
           
-          // Очистка
+          // Cleanup
           root.unmount();
           document.body.removeChild(tempContainer);
           
@@ -57,7 +57,7 @@ const renderComponentToText = async (Component, name) => {
           }
           
         } catch (error) {
-          // Очистка в случае ошибки
+          // Cleanup in case of error
           try {
             root.unmount();
             document.body.removeChild(tempContainer);
@@ -66,7 +66,7 @@ const renderComponentToText = async (Component, name) => {
           }
           reject(error);
         }
-      }, 100); // Короткая задержка для рендеринга
+      }, 100); // Short delay for rendering
       
     } catch (error) {
       reject(error);
@@ -75,10 +75,10 @@ const renderComponentToText = async (Component, name) => {
 };
 
 /**
- * Извлекает заголовок из React компонента
- * @param {React.Component} Component - React компонент
- * @param {string} fallbackTitle - Резервный заголовок
- * @returns {Promise<string>} - Заголовок страницы
+ * Extracts title from React component
+ * @param {React.Component} Component - React component
+ * @param {string} fallbackTitle - Fallback title
+ * @returns {Promise<string>} - Page title
  */
 const extractTitleFromComponent = async (Component, fallbackTitle) => {
   return new Promise((resolve) => {
@@ -92,13 +92,13 @@ const extractTitleFromComponent = async (Component, fallbackTitle) => {
       
       setTimeout(() => {
         try {
-          // Ищем первый h1
+          // Search for first h1
           const h1Element = tempContainer.querySelector('h1');
           let title = fallbackTitle;
           
           if (h1Element) {
             title = h1Element.textContent || h1Element.innerText || fallbackTitle;
-            title = title.replace(/[🤖📖📋]/gu, '').trim(); // Убираем эмодзи
+            title = title.replace(/[🤖📖📋]/gu, '').trim(); // Remove emojis
           }
           
           root.unmount();
@@ -123,9 +123,9 @@ const extractTitleFromComponent = async (Component, fallbackTitle) => {
 };
 
 /**
- * Загружает контент всех SPA страниц статически
- * @param {Function} onProgress - Callback для отслеживания прогресса
- * @returns {Promise<Object>} - Результаты загрузки
+ * Loads content of all SPA pages statically
+ * @param {Function} onProgress - Callback for progress tracking
+ * @returns {Promise<Object>} - Loading results
  */
 export const loadAllSPAPagesStatically = async (onProgress = null) => {
   const spaComponents = [
@@ -133,19 +133,19 @@ export const loadAllSPAPagesStatically = async (onProgress = null) => {
       component: React.createElement(About), 
       name: 'About', 
       path: '/about',
-      fallbackTitle: 'О нашем проекте'
+      fallbackTitle: 'About Our Project'
     },
     { 
       component: React.createElement(Info), 
       name: 'Info', 
       path: '/info',
-      fallbackTitle: 'Информация и FAQ'
+      fallbackTitle: 'Information and FAQ'
     },
     { 
       component: React.createElement(Description), 
       name: 'Description', 
       path: '/description',
-      fallbackTitle: 'Подробное описание'
+      fallbackTitle: 'Detailed Description'
     }
   ];
   
@@ -171,7 +171,7 @@ export const loadAllSPAPagesStatically = async (onProgress = null) => {
         });
       }
       
-      // Извлекаем заголовок и контент параллельно
+      // Extract title and content in parallel
       const [title, content] = await Promise.all([
         extractTitleFromComponent(component, fallbackTitle),
         renderComponentToText(component, name)
@@ -200,7 +200,7 @@ export const loadAllSPAPagesStatically = async (onProgress = null) => {
         });
       }
       
-      // Небольшая пауза между компонентами
+      // Small pause between components
       if (i < spaComponents.length - 1) {
         await new Promise(resolve => setTimeout(resolve, 100));
       }
@@ -233,14 +233,14 @@ export const loadAllSPAPagesStatically = async (onProgress = null) => {
 };
 
 /**
- * Добавляет текущую страницу к результатам, если мы на главной
- * @param {Array} existingResults - Существующие результаты
- * @returns {Array} - Результаты с добавленной главной страницей
+ * Adds current page to results if we're on the homepage
+ * @param {Array} existingResults - Existing results
+ * @returns {Array} - Results with added homepage
  */
 export const addCurrentPageIfHome = (existingResults = []) => {
   if (window.location.pathname === '/') {
     try {
-      // Извлекаем контент главной страницы
+      // Extract homepage content
       const mainElement = document.querySelector('main');
       if (mainElement) {
         const content = (mainElement.textContent || mainElement.innerText || '')

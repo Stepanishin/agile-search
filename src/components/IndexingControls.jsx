@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Компонент управления индексацией страниц
+ * Component for managing page indexing
  */
 const IndexingControls = ({ 
   isIndexing, 
@@ -31,7 +31,7 @@ const IndexingControls = ({
 
   return (
     <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-      {/* Статус автоматической индексации */}
+      {/* Status of automatic indexing */}
       <div style={{ 
         marginBottom: '15px', 
         color: isIndexing ? '#666' : indexStats.chunks > 0 ? '#28a745' : '#666',
@@ -46,7 +46,7 @@ const IndexingControls = ({
         )}
       </div>
       
-      {/* Кнопка переиндексации (показываем только если есть индекс) */}
+      {/* Reindexing button (show only if index exists) */}
       {indexStats.chunks > 0 && (
         <button
           onClick={onReindex}
@@ -66,7 +66,7 @@ const IndexingControls = ({
         </button>
       )}
       
-      {/* Статистика индексации */}
+      {/* Indexing statistics */}
       {indexStats.chunks > 0 && (
         <div style={{ color: '#666', fontSize: '12px', marginTop: '8px' }}>
           📊 Indexed: {indexStats.pages} pages, {indexStats.chunks} chunks

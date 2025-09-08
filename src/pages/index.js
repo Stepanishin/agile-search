@@ -1,4 +1,4 @@
-// Индексный файл для страниц
+// Index file for pages
 export { default as About } from './About';
 export { default as Info } from './Info';
 export { default as Description } from './Description';

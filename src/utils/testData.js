@@ -1,4 +1,4 @@
-// Тестовые данные - имитация страниц сайта
+// Test data - website page simulation
 export const testPages = [
   {
     url: '/about',

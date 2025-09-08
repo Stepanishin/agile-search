@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 
 /**
- * Хук для работы с Transformers.js
- * @returns {Object} - Объект с состоянием и методами
+ * Hook for working with Transformers.js
+ * @returns {Object} - Object with state and methods
  */
 export const useTransformers = () => {
   const [isInitialized, setIsInitialized] = useState(false);
@@ -12,13 +12,13 @@ export const useTransformers = () => {
   
   const embedderRef = useRef(null);
 
-  // Инициализация при монтировании
+  // Initialize on mount
   useEffect(() => {
     initializeEmbedder();
   }, []);
 
   /**
-   * Инициализирует Transformers.js с fallback на несколько CDN
+   * Initializes Transformers.js with fallback to multiple CDNs
    */
   const initializeEmbedder = async () => {
     try {
@@ -26,12 +26,12 @@ export const useTransformers = () => {
       setError(null);
       setInitAttempts(prev => prev + 1);
       
-      // Проверяем глобальный объект
+      // Check global object
       if (window.transformers) {
         console.log('Using existing transformers instance');
         embedderRef.current = await window.transformers.pipeline(
           'feature-extraction',
-          'Xenova/all-MiniLM-L6-v2'  // Better quality, larger size
+          'Xenova/all-MiniLM-L6-v2'  // Better quality, larger size 23mb
         );
         setIsInitialized(true);
         setLoading(false);
@@ -40,7 +40,7 @@ export const useTransformers = () => {
       
       console.log('Loading Transformers.js...');
       
-      // Динамический import с несколькими попытками
+      // Dynamic import with multiple attempts
       const cdnUrls = [
         'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2',
         'https://unpkg.com/@xenova/transformers@2.17.2',
@@ -64,7 +64,7 @@ export const useTransformers = () => {
         throw new Error('Failed to load Transformers.js from all CDN sources');
       }
       
-      // Настройки для работы в браузере
+      // Settings for browser operation
       transformers.env.allowRemoteModels = true;
       transformers.env.allowLocalModels = false;
       
@@ -74,7 +74,7 @@ export const useTransformers = () => {
         'Xenova/all-MiniLM-L6-v2'  // Better quality, larger size
       );
       
-      // Сохраняем для повторного использования
+      // Save for reuse
       window.transformers = transformers;
       
       setIsInitialized(true);
@@ -89,9 +89,9 @@ export const useTransformers = () => {
   };
 
   /**
-   * Создает embedding для текста
-   * @param {string} text - Текст для обработки
-   * @returns {Promise<Array>} - Embedding вектор
+   * Creates embedding for text
+   * @param {string} text - Text to process
+   * @returns {Promise<Array>} - Embedding vector
    */
   const createEmbedding = async (text) => {
     if (!embedderRef.current) {

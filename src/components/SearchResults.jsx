@@ -2,7 +2,7 @@ import React from 'react';
 import { highlightQuery } from '../utils';
 
 /**
- * Компонент отображения результатов поиска
+ * Component for displaying search results
  */
 const SearchResults = ({ 
   results, 
@@ -10,12 +10,12 @@ const SearchResults = ({
   loading, 
   hasIndex 
 }) => {
-  // Показываем пустой результат только если есть запрос, индекс, нет загрузки и нет результатов
+  // Show empty result only if there's a query, index, no loading and no results
   const showEmptyResults = query && results.length === 0 && !loading && hasIndex;
 
   return (
     <>
-      {/* Результаты поиска */}
+      {/* Search results */}
       {results.length > 0 && (
         <div>
           <h3 style={{ color: '#333', marginBottom: '15px' }}>
@@ -84,7 +84,7 @@ const SearchResults = ({
         </div>
       )}
       
-      {/* Пустые результаты */}
+      {/* Empty results */}
       {showEmptyResults && (
         <div style={{
           textAlign: 'center',

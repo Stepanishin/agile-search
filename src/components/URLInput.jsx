@@ -3,7 +3,7 @@ import { fetchMultiplePages, DEMO_URLS, extractCurrentPageContent } from '../uti
 import { loadAllSPAPagesStatically, addCurrentPageIfHome } from '../utils/staticContentExtractor';
 
 /**
- * Компонент для ввода URL и получения реальных страниц
+ * Component for URL input and fetching real pages
  */
 const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
   const [urls, setUrls] = useState('');
@@ -53,7 +53,7 @@ const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
         });
       });
 
-      // Добавляем текущую страницу, если мы на главной
+      // Add current page if we're on the homepage
       const finalResults = addCurrentPageIfHome(results);
 
       setLastResults({ results: finalResults, errors });
@@ -122,14 +122,14 @@ const URLInput = ({ onPagesLoaded, isLoading, setIsLoading }) => {
         fontSize: '13px'
       }}>
         <div style={{ fontWeight: 'bold', color: '#856404', marginBottom: '8px' }}>
-          ⚠️ Важно о React страницах (SPA)
+          ⚠️ Important about React pages (SPA)
         </div>
         <div style={{ color: '#856404' }}>
-          React страницы этого приложения (About, Info, Description) теперь загружаются статически без навигации. 
-          Используйте <strong>"🔄 Load All SPA Pages"</strong> для быстрой загрузки всех страниц приложения 
-          или <strong>"📄 Load Current Page"</strong> для текущей страницы.
+          React pages of this application (About, Info, Description) are now loaded statically without navigation. 
+          Use <strong>"🔄 Load All SPA Pages"</strong> for fast loading of all application pages 
+          or <strong>"📄 Load Current Page"</strong> for the current page.
           <br />
-          <strong>💡 Совет:</strong> Новый подход работает мгновенно и не вызывает видимых переходов между страницами!
+          <strong>💡 Tip:</strong> The new approach works instantly and doesn't cause visible transitions between pages!
         </div>
       </div>
       

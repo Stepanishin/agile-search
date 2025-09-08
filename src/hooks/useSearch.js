@@ -2,11 +2,11 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { splitIntoChunks, cosineSimilarity, groupResultsByPage } from '../utils';
 
 /**
- * Хук для работы с поиском и индексацией
- * @param {Function} createEmbedding - Функция создания embeddings
- * @param {Array} autoIndexPages - Массив страниц для автоматической индексации
- * @param {boolean} isModelInitialized - Флаг инициализации модели
- * @returns {Object} - Объект с состоянием и методами поиска
+ * Hook for working with search and indexing
+ * @param {Function} createEmbedding - Function for creating embeddings
+ * @param {Array} autoIndexPages - Array of pages for automatic indexing
+ * @param {boolean} isModelInitialized - Model initialization flag
+ * @returns {Object} - Object with state and search methods
  */
 export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitialized = false) => {
   const [isIndexing, setIsIndexing] = useState(false);
@@ -18,8 +18,8 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
   const indexRef = useRef([]);
 
   /**
-   * Индексирует массив страниц
-   * @param {Array} pages - Массив страниц для индексации
+   * Indexes an array of pages
+   * @param {Array} pages - Array of pages to index
    */
   const indexPages = useCallback(async (pages) => {
     if (!createEmbedding) {
@@ -34,12 +34,12 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
       console.log(`Starting to index ${pages.length} pages...`);
       
       for (const page of pages) {
-        // Разбиваем контент на чанки
+        // Split content into chunks
         const chunks = splitIntoChunks(page.content);
         console.log(`Processing page "${page.title}" with ${chunks.length} chunks`);
         
         for (const chunk of chunks) {
-          // Создаем embedding для каждого чанка
+          // Create embedding for each chunk
           const embedding = await createEmbedding(chunk);
           
           indexRef.current.push({
@@ -66,7 +66,7 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
     }
   }, [createEmbedding]);
 
-  // Автоматическая индексация после загрузки модели
+  // Automatic indexing after model loading
   useEffect(() => {
     if (createEmbedding && isModelInitialized && autoIndexPages.length > 0 && !isAutoIndexed && !isIndexing) {
       console.log('Starting automatic indexing...', { pagesCount: autoIndexPages.length });
@@ -80,9 +80,9 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
   }, [createEmbedding, isModelInitialized, autoIndexPages, isAutoIndexed, isIndexing, indexPages]);
 
   /**
-   * Выполняет поиск по индексу
-   * @param {string} query - Поисковый запрос
-   * @returns {Promise<Array>} - Результаты поиска
+   * Performs search on the index
+   * @param {string} query - Search query
+   * @returns {Promise<Array>} - Search results
    */
   const performSearch = useCallback(async (query) => {
     if (!query.trim() || !createEmbedding || indexRef.current.length === 0) {
@@ -93,16 +93,16 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
     setLoading(true);
     
     try {
-      // Создаем embedding для поискового запроса
+      // Create embedding for search query
       const queryEmbedding = await createEmbedding(query);
       
-      // Вычисляем similarity для всех чанков
+      // Calculate similarity for all chunks
       const similarities = indexRef.current.map(item => ({
         ...item,
         similarity: cosineSimilarity(queryEmbedding, item.embedding)
       }));
       
-      // Группируем результаты по страницам
+      // Group results by pages
       const groupedResults = groupResultsByPage(similarities, 0.05, 8, query);
       
       setResults(groupedResults);
@@ -117,7 +117,7 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
   }, [createEmbedding]);
 
   /**
-   * Очищает индекс и результаты
+   * Clears index and results
    */
   const clearIndex = useCallback(() => {
     indexRef.current = [];
@@ -127,8 +127,8 @@ export const useSearch = (createEmbedding, autoIndexPages = [], isModelInitializ
   }, []);
 
   /**
-   * Принудительная переиндексация
-   * @param {Array} pages - Массив страниц для переиндексации
+   * Force reindexing
+   * @param {Array} pages - Array of pages to reindex
    */
   const reindexPages = useCallback((pages) => {
     setIsAutoIndexed(false);

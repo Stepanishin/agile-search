@@ -138,7 +138,7 @@ const Description = () => {
       {/* Technical Details */}
       <div style={{ marginBottom: '40px' }}>
         <h3 style={{ color: '#1976d2', borderBottom: '2px solid #1976d2', paddingBottom: '10px' }}>
-          ⚙️ Технические детали
+          ⚙️ Technical Details
         </h3>
         
         <div style={{
@@ -147,28 +147,28 @@ const Description = () => {
           borderRadius: '8px',
           padding: '20px'
         }}>
-          <h4 style={{ margin: '0 0 15px 0', color: '#333' }}>Обработка текста</h4>
+          <h4 style={{ margin: '0 0 15px 0', color: '#333' }}>Text Processing</h4>
           <ul style={{ margin: '0 0 20px 0', paddingLeft: '20px', color: '#666' }}>
-            <li>Извлечение основного контента из HTML</li>
-            <li>Удаление навигации, реклamy и служебных элементов</li>
-            <li>Разбиение на смысловые блоки (chunks) по 300-500 слов</li>
-            <li>Очистка от лишних пробелов и форматирования</li>
+            <li>Extracting main content from HTML</li>
+            <li>Removing navigation, ads and service elements</li>
+            <li>Splitting into semantic blocks (chunks) of 300-500 words</li>
+            <li>Cleaning from extra spaces and formatting</li>
           </ul>
 
-          <h4 style={{ margin: '20px 0 15px 0', color: '#333' }}>AI модель</h4>
+          <h4 style={{ margin: '20px 0 15px 0', color: '#333' }}>AI Model</h4>
           <ul style={{ margin: '0 0 20px 0', paddingLeft: '20px', color: '#666' }}>
             <li>Uses all-distilroberta-v1 model</li>
-            <li>Размер модели: ~25MB</li>
-            <li>Выходная размерность: 384 измерения</li>
-            <li>Поддержка многих языков, включая русский</li>
+            <li>Model size: ~25MB</li>
+            <li>Output dimensions: 384 dimensions</li>
+            <li>Supports many languages, including Russian</li>
           </ul>
 
-          <h4 style={{ margin: '20px 0 15px 0', color: '#333' }}>Поиск и ранжирование</h4>
+          <h4 style={{ margin: '20px 0 15px 0', color: '#333' }}>Search and Ranking</h4>
           <ul style={{ margin: '0', paddingLeft: '20px', color: '#666' }}>
-            <li>Cosine similarity для определения релевантности</li>
-            <li>Порог релевантности: 0.3</li>
-            <li>Максимум 10 результатов на страницу</li>
-            <li>Группировка по источникам данных</li>
+            <li>Cosine similarity for relevance determination</li>
+            <li>Relevance threshold: 0.3</li>
+            <li>Maximum 10 results per page</li>
+            <li>Grouping by data sources</li>
           </ul>
         </div>
       </div>
@@ -176,7 +176,7 @@ const Description = () => {
       {/* Performance Metrics */}
       <div style={{ marginBottom: '40px' }}>
         <h3 style={{ color: '#1976d2', borderBottom: '2px solid #1976d2', paddingBottom: '10px' }}>
-          📊 Показатели производительности
+          📊 Performance Metrics
         </h3>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
@@ -187,8 +187,8 @@ const Description = () => {
             textAlign: 'center'
           }}>
             <div style={{ fontSize: '2rem', color: '#4caf50' }}>⚡</div>
-            <h4 style={{ margin: '10px 0 5px 0', color: '#2e7d32' }}>Поиск</h4>
-            <p style={{ margin: 0, color: '#666' }}>~200-500ms<br/>на запрос</p>
+            <h4 style={{ margin: '10px 0 5px 0', color: '#2e7d32' }}>Search</h4>
+            <p style={{ margin: 0, color: '#666' }}>~200-500ms<br/>per query</p>
           </div>
 
           <div style={{
@@ -198,8 +198,8 @@ const Description = () => {
             textAlign: 'center'
           }}>
             <div style={{ fontSize: '2rem', color: '#ff9800' }}>📚</div>
-            <h4 style={{ margin: '10px 0 5px 0', color: '#ef6c00' }}>Индексация</h4>
-            <p style={{ margin: 0, color: '#666' }}>~2-5s<br/>на страницу</p>
+            <h4 style={{ margin: '10px 0 5px 0', color: '#ef6c00' }}>Indexing</h4>
+            <p style={{ margin: 0, color: '#666' }}>~2-5s<br/>per page</p>
           </div>
 
           <div style={{
@@ -209,7 +209,7 @@ const Description = () => {
             textAlign: 'center'
           }}>
             <div style={{ fontSize: '2rem', color: '#9c27b0' }}>💾</div>
-            <h4 style={{ margin: '10px 0 5px 0', color: '#7b1fa2' }}>Память</h4>
+            <h4 style={{ margin: '10px 0 5px 0', color: '#7b1fa2' }}>Memory</h4>
             <p style={{ margin: 0, color: '#666' }}>~100-500MB<br/>RAM usage</p>
           </div>
         </div>
@@ -223,14 +223,14 @@ const Description = () => {
         padding: '25px'
       }}>
         <h3 style={{ margin: '0 0 20px 0', color: '#856404' }}>
-          ⚠️ Ограничения системы
+          ⚠️ System Limitations
         </h3>
         <ul style={{ margin: 0, paddingLeft: '20px', color: '#856404' }}>
-          <li>Требуется современный браузер с поддержкой WebAssembly</li>
-          <li>Потребление памяти увеличивается с количеством индексированных страниц</li>
-          <li>CORS ограничения могут блокировать некоторые сайты</li>
-          <li>Первая загрузка требует скачивания AI модели (~25MB)</li>
-          <li>Производительность зависит от мощности устройства</li>
+          <li>Requires modern browser with WebAssembly support</li>
+          <li>Memory consumption increases with number of indexed pages</li>
+          <li>CORS restrictions may block some websites</li>
+          <li>First load requires downloading AI model (~25MB)</li>
+          <li>Performance depends on device power</li>
         </ul>
       </div>
     </div>

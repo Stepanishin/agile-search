@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Компонент отображения статуса загрузки AI модели
+ * Component for displaying AI model loading status
  */
 const ModelStatus = ({ 
   isInitialized, 

@@ -10,7 +10,7 @@ main {
   min-height: calc(100vh - 70px);
 }
 
-/* Улучшенная типографика */
+/* Improved typography */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
@@ -27,7 +27,7 @@ body {
   min-height: 100vh;
 }
 
-/* Responsive design для мобильных */
+/* Responsive design for mobile */
 @media (max-width: 768px) {
   .App {
     background-color: #fff;
@@ -43,7 +43,7 @@ body {
   transition: all 0.2s ease-in-out;
 }
 
-/* Focus states для accessibility */
+/* Focus states for accessibility */
 a:focus,
 button:focus,
 input:focus,

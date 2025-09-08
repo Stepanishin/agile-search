@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Компонент с информацией о том, как работает приложение
+ * Component with information about how the application works
  */
 const ProjectInfo = ({ pagesCount = 6 }) => {
   return (

@@ -1,4 +1,4 @@
-// Индексный файл для компонентов
+// Index file for components
 export { default as BrowserSearch } from './BrowserSearch';
 export { default as Navigation } from './Navigation';
 export { default as ModelStatus } from './ModelStatus';

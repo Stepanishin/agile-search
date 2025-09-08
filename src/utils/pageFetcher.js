@@ -1,10 +1,10 @@
 /**
- * Утилиты для получения и парсинга веб-страниц
+ * Utilities for fetching and parsing web pages
  */
 
 /**
- * CORS прокси для обхода ограничений браузера
- * Можно использовать публичные прокси или свой
+ * CORS proxies to bypass browser limitations
+ * Can use public proxies or your own
  */
 const CORS_PROXIES = [
   'https://api.allorigins.win/raw?url=',
@@ -14,41 +14,41 @@ const CORS_PROXIES = [
 ];
 
 /**
- * Извлекает текстовый контент из HTML
- * @param {string} html - HTML контент
- * @returns {string} - Очищенный текст
+ * Extracts text content from HTML
+ * @param {string} html - HTML content
+ * @returns {string} - Cleaned text
  */
 export const extractTextFromHTML = (html) => {
-  // Создаем временный DOM элемент
+  // Create temporary DOM element
   const tempDiv = document.createElement('div');
   tempDiv.innerHTML = html;
   
-  // Удаляем скрипты, стили и другие ненужные элементы
+  // Remove scripts, styles and other unnecessary elements
   const scriptsAndStyles = tempDiv.querySelectorAll('script, style, nav, header, footer, aside, .sidebar, .menu, .navigation');
   scriptsAndStyles.forEach(el => el.remove());
   
-  // Извлекаем основной контент
+  // Extract main content
   let mainContent = tempDiv.querySelector('main, article, .content, .post, .entry');
   if (!mainContent) {
     mainContent = tempDiv.querySelector('body') || tempDiv;
   }
   
-  // Получаем текст и очищаем
+  // Get text and clean it
   let text = mainContent.textContent || mainContent.innerText || '';
   
-  // Очищаем от лишних пробелов и переносов
+  // Clean from extra spaces and line breaks
   text = text.replace(/\s+/g, ' ').trim();
   
-  // Удаляем очень короткие строки (вероятно, мусор)
+  // Remove very short lines (probably garbage)
   const lines = text.split('\n').filter(line => line.trim().length > 10);
   
   return lines.join('\n');
 };
 
 /**
- * Извлекает заголовок страницы из HTML
- * @param {string} html - HTML контент
- * @returns {string} - Заголовок страницы
+ * Extracts page title from HTML
+ * @param {string} html - HTML content
+ * @returns {string} - Page title
  */
 export const extractTitleFromHTML = (html) => {
   const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
@@ -56,7 +56,7 @@ export const extractTitleFromHTML = (html) => {
     return titleMatch[1].trim();
   }
   
-  // Fallback: ищем h1
+  // Fallback: search for h1
   const h1Match = html.match(/<h1[^>]*>([^<]+)<\/h1>/i);
   if (h1Match) {
     return h1Match[1].replace(/<[^>]+>/g, '').trim();
@@ -66,10 +66,10 @@ export const extractTitleFromHTML = (html) => {
 };
 
 /**
- * Получает HTML страницы через CORS прокси
- * @param {string} url - URL страницы
- * @param {number} proxyIndex - Индекс прокси для использования
- * @returns {Promise<string>} - HTML контент
+ * Gets page HTML through CORS proxy
+ * @param {string} url - Page URL
+ * @param {number} proxyIndex - Proxy index to use
+ * @returns {Promise<string>} - HTML content
  */
 const fetchPageWithProxy = async (url, proxyIndex = 0) => {
   if (proxyIndex >= CORS_PROXIES.length) {
@@ -95,15 +95,15 @@ const fetchPageWithProxy = async (url, proxyIndex = 0) => {
     return await response.text();
   } catch (error) {
     console.warn(`Proxy ${proxyIndex} failed for ${url}:`, error.message);
-    // Пробуем следующий прокси
+    // Try next proxy
     return fetchPageWithProxy(url, proxyIndex + 1);
   }
 };
 
 /**
- * Пытается получить страницу напрямую (без прокси)
- * @param {string} url - URL страницы
- * @returns {Promise<string>} - HTML контент
+ * Tries to get page directly (without proxy)
+ * @param {string} url - Page URL
+ * @returns {Promise<string>} - HTML content
  */
 const fetchPageDirect = async (url) => {
   const response = await fetch(url, {
@@ -122,29 +122,29 @@ const fetchPageDirect = async (url) => {
 };
 
 /**
- * Получает и парсит веб-страницу
- * @param {string} url - URL страницы
- * @returns {Promise<Object>} - Объект с данными страницы
+ * Gets and parses web page
+ * @param {string} url - Page URL
+ * @returns {Promise<Object>} - Object with page data
  */
 export const fetchAndParsePage = async (url) => {
   try {
-    // Нормализуем URL
+    // Normalize URL
     const normalizedUrl = url.startsWith('http') ? url : `https://${url}`;
     
     let html;
     let method = 'direct';
     
     try {
-      // Сначала пробуем прямой запрос
+      // First try direct request
       html = await fetchPageDirect(normalizedUrl);
     } catch {
       console.log(`Direct fetch failed for ${normalizedUrl}, trying with proxy...`);
-      // Если не получилось напрямую, используем прокси
+      // If direct request failed, use proxy
       html = await fetchPageWithProxy(normalizedUrl);
       method = 'proxy';
     }
     
-    // Извлекаем данные
+    // Extract data
     const title = extractTitleFromHTML(html);
     const content = extractTextFromHTML(html);
     
@@ -168,10 +168,10 @@ export const fetchAndParsePage = async (url) => {
 };
 
 /**
- * Получает несколько страниц параллельно
- * @param {string[]} urls - Массив URL
- * @param {Function} onProgress - Callback для отслеживания прогресса
- * @returns {Promise<Object[]>} - Массив объектов страниц
+ * Gets multiple pages in parallel
+ * @param {string[]} urls - Array of URLs
+ * @param {Function} onProgress - Callback for progress tracking
+ * @returns {Promise<Object[]>} - Array of page objects
  */
 export const fetchMultiplePages = async (urls, onProgress = null) => {
   const results = [];
@@ -192,7 +192,7 @@ export const fetchMultiplePages = async (urls, onProgress = null) => {
         onProgress({ current: i + 1, total: urls.length, url, status: 'success', data: pageData });
       }
       
-      // Небольшая задержка между запросами для избежания rate limiting
+      // Small delay between requests to avoid rate limiting
       await new Promise(resolve => setTimeout(resolve, 500));
       
     } catch (error) {
@@ -209,20 +209,20 @@ export const fetchMultiplePages = async (urls, onProgress = null) => {
 };
 
 /**
- * Извлекает контент текущей страницы браузера
- * @returns {Object} - Объект с данными текущей страницы
+ * Extracts content of current browser page
+ * @returns {Object} - Object with current page data
  */
 export const extractCurrentPageContent = () => {
   try {
-    // Создаем временный контейнер с копией body
+    // Create temporary container with copy of body
     const tempContainer = document.createElement('div');
     tempContainer.innerHTML = document.body.innerHTML;
     
-    // Удаляем ненужные элементы из копии
+    // Remove unnecessary elements from copy
     const tempElementsToRemove = tempContainer.querySelectorAll('nav, .navigation, header, footer, script, style');
     tempElementsToRemove.forEach(el => el.remove());
     
-    // Ищем основной контент
+    // Look for main content
     let mainContent = tempContainer.querySelector('main, [role="main"], .main-content');
     if (!mainContent) {
       mainContent = tempContainer;
@@ -253,9 +253,9 @@ export const extractCurrentPageContent = () => {
 };
 
 /**
- * Временно переходит на страницу для извлечения контента
- * @param {string} path - Путь к странице (например, '/about')
- * @returns {Promise<Object>} - Данные страницы
+ * Temporarily navigates to page to extract content
+ * @param {string} path - Path to page (e.g., '/about')
+ * @returns {Promise<Object>} - Page data
  */
 const extractPageContentWithNavigation = async (path) => {
   return new Promise((resolve, reject) => {
@@ -278,20 +278,20 @@ const extractPageContentWithNavigation = async (path) => {
       }
     };
     
-    // Функция для извлечения контента с retry логикой
+    // Function to extract content with retry logic
     const tryExtractContent = async (attempt = 1) => {
       console.log(`📄 Attempting to extract content from ${path} (attempt ${attempt})`);
       
       try {
-        // Проверяем, что мы действительно на нужной странице
+        // Check that we're actually on the target page
         if (window.location.pathname !== path) {
           throw new Error(`Still not on target path. Current: ${window.location.pathname}, Target: ${path}`);
         }
         
-        // Ждем рендеринга React компонентов
+        // Wait for React components to render
         await new Promise(resolve => setTimeout(resolve, 300));
         
-        // Проверяем наличие контента в main или body
+        // Check for content in main or body
         const mainElement = document.querySelector('main');
         if (!mainElement) {
           throw new Error('Main element not found, page may not be rendered yet');
@@ -312,7 +312,7 @@ const extractPageContentWithNavigation = async (path) => {
         console.log(`❌ Failed to extract content (attempt ${attempt}):`, error.message);
         
         if (attempt < 3 && !navigationCompleted) {
-          // Повторная попытка
+          // Retry attempt
           setTimeout(() => tryExtractContent(attempt + 1), 200);
         } else {
           returnToOriginal();
@@ -322,18 +322,18 @@ const extractPageContentWithNavigation = async (path) => {
       }
     };
     
-    // Программно переходим на целевую страницу
+    // Programmatically navigate to target page
     window.history.replaceState({}, '', path);
     window.dispatchEvent(new PopStateEvent('popstate'));
     
-    // Ждем навигации, затем пытаемся извлечь контент
+    // Wait for navigation, then try to extract content
     setTimeout(() => {
       if (!navigationCompleted) {
         tryExtractContent();
       }
     }, 200);
     
-    // Общий таймаут
+    // General timeout
     timeoutId = setTimeout(() => {
       if (!navigationCompleted) {
         console.log(`⏰ Navigation timeout for ${path}`);
@@ -346,9 +346,9 @@ const extractPageContentWithNavigation = async (path) => {
 };
 
 /**
- * Загружает контент всех SPA страниц приложения
- * @param {Function} onProgress - Callback для отслеживания прогресса
- * @returns {Promise<Object>} - Результаты загрузки
+ * Loads content of all SPA pages of the application
+ * @param {Function} onProgress - Callback for progress tracking
+ * @returns {Promise<Object>} - Loading results
  */
 export const loadAllSPAPages = async (onProgress = null) => {
   const spaPages = [
@@ -381,16 +381,16 @@ export const loadAllSPAPages = async (onProgress = null) => {
       let pageData;
       
       if (window.location.pathname === page.path) {
-        // Если уже на нужной странице, просто извлекаем контент
+        // If already on target page, just extract content
         console.log(`📍 Already on ${page.path}, extracting current content`);
         pageData = extractCurrentPageContent();
       } else {
-        // Иначе переходим программно
+        // Otherwise navigate programmatically
         console.log(`🔄 Need to navigate to ${page.path}`);
         pageData = await extractPageContentWithNavigation(page.path);
       }
       
-      // Обновляем данные для лучшей идентификации
+      // Update data for better identification
       pageData.url = window.location.origin + page.path;
       pageData.title = `${page.name} Page - ${pageData.title}`;
       
@@ -408,8 +408,8 @@ export const loadAllSPAPages = async (onProgress = null) => {
         });
       }
       
-      // Пауза между переходами для стабильности
-      if (i < spaPages.length - 1) { // Не ждем после последней страницы
+      // Pause between navigations for stability
+      if (i < spaPages.length - 1) { // Don't wait after last page
         console.log(`⏳ Waiting 800ms before next page...`);
         await new Promise(resolve => setTimeout(resolve, 800));
       }
@@ -446,7 +446,7 @@ export const loadAllSPAPages = async (onProgress = null) => {
 };
 
 /**
- * Демо URL для тестирования
+ * Demo URLs for testing
  */
 export const DEMO_URLS = [
   'https://en.wikipedia.org/wiki/Artificial_intelligence',
